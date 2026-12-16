@@ -1,0 +1,19 @@
+PRIYA SHARMA
+Machine Learning Engineer | Pune, India | priya.sharma@example.com | +91-90000-00002
+
+SUMMARY
+Machine learning engineer with 3 years of experience building, evaluating, and deploying production models.
+
+SKILLS
+Python, PyTorch, TensorFlow, scikit-learn, Machine Learning, Deep Learning, MLOps, SQL, Docker, Kubernetes, AWS, Git
+
+EXPERIENCE
+Machine Learning Engineer - ModelWorks AI (2023 - Present)
+- Trained and evaluated Deep Learning models with PyTorch and Machine Learning baselines with scikit-learn.
+- Deployed model training jobs with Docker and Kubernetes on AWS.
+- Automated experiment tracking and model releases using MLOps practices.
+- Wrote SQL queries to prepare training datasets and used Git for source control.
+- Built an image classifier with TensorFlow.
+
+EDUCATION
+B.Tech in Computer Science, Example Institute of Technology, 2023

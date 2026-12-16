@@ -1,0 +1,22 @@
+Job Title: Backend Developer
+Company: LedgerCloud
+Location: Hyderabad (On-site)
+
+About the Role
+We are hiring a Backend Developer to build reliable APIs and data workflows for a billing platform.
+
+Required Skills
+- Python
+- FastAPI
+- Django
+- Postgres
+- Docker
+- REST APIs
+- SQL
+- Linux
+
+Preferred Skills
+- Redis
+- Celery
+- Kubernetes
+- Git

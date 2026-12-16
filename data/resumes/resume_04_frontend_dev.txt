@@ -1,0 +1,19 @@
+SNEHA IYER
+Frontend Developer | Chennai, India | sneha.iyer@example.com | +91-90000-00004
+
+SUMMARY
+Frontend developer with 2 years of experience building responsive web interfaces and reusable components.
+
+SKILLS
+JavaScript, TypeScript, React, Next.js, Redux, HTML, CSS, Tailwind CSS, Jest, Git, REST APIs
+
+EXPERIENCE
+Frontend Developer - PixelForge Studio (2024 - Present)
+- Built responsive interfaces with React and Next.js using TypeScript and JavaScript.
+- Styled components with CSS and Tailwind CSS, and managed state with Redux.
+- Consumed REST APIs from backend services.
+- Wrote unit tests with Jest and tracked work in Git.
+- Structured pages with semantic HTML.
+
+EDUCATION
+B.Sc. in Computer Science, Example Arts and Science College, 2024

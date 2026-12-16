@@ -1,0 +1,1597 @@
+{
+  "run_name": "fixed-v2",
+  "timestamp_utc": "2026-12-16T16:32:51.264530+00:00",
+  "model": "qwen3:4b",
+  "dataset_path": "eval/dataset.json",
+  "dataset_name": "resume-jd-skill-gap-eval",
+  "langfuse_enabled": false,
+  "langfuse": {
+    "experiment_name": "resume-jd-skill-gap-eval",
+    "experiment_run_name": "fixed-v2"
+  },
+  "elapsed_seconds": 331.0,
+  "summary": {
+    "total_cases": 12,
+    "coverage_exact_match_rate": 1.0,
+    "core_all_pass_count": 12,
+    "core_all_pass_rate": 1.0,
+    "core_pass_cases": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_12"
+    ],
+    "coverage_pass_cases": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_12"
+    ],
+    "failed_coverage_cases": [],
+    "metric_summary": {
+      "coverage_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "matched_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "missing_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "extra_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "skill_counts_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "extraction_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "full_overlap_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "gap_targeted_questions": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "prep_sheet_saved": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "pair_id": "data_analyst_strong_match",
+      "tags": [
+        "strong_match",
+        "data_analyst"
+      ],
+      "target_role": "Data Analyst",
+      "resume_file": "resumes/resume_01_data_analyst.txt",
+      "jd_file": "jds/jd_01_data_analyst.txt",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_matched_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "actual_matched_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "expected_extra_resume_skills": [
+        "git"
+      ],
+      "actual_extra_resume_skills": [
+        "git"
+      ],
+      "resume_skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "A/B Testing",
+        "Data Cleaning",
+        "Git"
+      ],
+      "jd_skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "A/B Testing",
+        "Data Cleaning"
+      ],
+      "question_count": 9,
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "saved_path": "outputs\\eval_case_01_data_analyst_strong_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=100.0 got=100.0",
+        "matched_skills_exact_match": "expected=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'python', 'sql', 'statistics', 'tableau'] got=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'python', 'sql', 'statistics', 'tableau']",
+        "missing_skills_exact_match": "expected=[] got=[]",
+        "extra_skills_exact_match": "expected=['git'] got=['git']",
+        "skill_counts_exact_match": "expected=(10, 9, 9, 0) got=(10, 9, 9, 0)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "9 questions for zero-gap case.",
+        "prep_sheet_saved": "Verified eval_case_01_data_analyst_strong_match_prep_sheet.md (3070 chars)."
+      }
+    },
+    {
+      "case_id": "case_02",
+      "pair_id": "ml_engineer_strong_match",
+      "tags": [
+        "strong_match",
+        "ml_engineer"
+      ],
+      "target_role": "Machine Learning Engineer",
+      "resume_file": "resumes/resume_02_ml_engineer.txt",
+      "jd_file": "jds/jd_02_ml_engineer.txt",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_matched_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "actual_matched_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "expected_extra_resume_skills": [],
+      "actual_extra_resume_skills": [],
+      "resume_skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Machine Learning",
+        "Deep Learning",
+        "MLOps",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Git"
+      ],
+      "jd_skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Machine Learning",
+        "Deep Learning",
+        "MLOps",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Git"
+      ],
+      "question_count": 12,
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "saved_path": "outputs\\eval_case_02_ml_engineer_strong_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=100.0 got=100.0",
+        "matched_skills_exact_match": "expected=['aws', 'deep learning', 'docker', 'git', 'kubernetes', 'machine learning', 'mlops', 'python', 'pytorch', 'scikit-learn', 'sql', 'tensorflow'] got=['aws', 'deep learning', 'docker', 'git', 'kubernetes', 'machine learning', 'mlops', 'python', 'pytorch', 'scikit-learn', 'sql', 'tensorflow']",
+        "missing_skills_exact_match": "expected=[] got=[]",
+        "extra_skills_exact_match": "expected=[] got=[]",
+        "skill_counts_exact_match": "expected=(12, 12, 12, 0) got=(12, 12, 12, 0)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "12 questions for zero-gap case.",
+        "prep_sheet_saved": "Verified eval_case_02_ml_engineer_strong_match_prep_sheet.md (4749 chars)."
+      }
+    },
+    {
+      "case_id": "case_03",
+      "pair_id": "backend_postgres_alias_match",
+      "tags": [
+        "strong_match",
+        "alias_postgres"
+      ],
+      "target_role": "Backend Developer",
+      "resume_file": "resumes/resume_03_backend_dev.txt",
+      "jd_file": "jds/jd_03_backend_dev.txt",
+      "expected_coverage_percent": 91.67,
+      "actual_coverage_percent": 91.67,
+      "expected_matched_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "kubernetes"
+      ],
+      "actual_missing_skills": [
+        "kubernetes"
+      ],
+      "expected_extra_resume_skills": [],
+      "actual_extra_resume_skills": [],
+      "resume_skills": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "Docker",
+        "REST APIs",
+        "SQL",
+        "Linux",
+        "Git"
+      ],
+      "jd_skills": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Postgres",
+        "Docker",
+        "REST APIs",
+        "SQL",
+        "Linux",
+        "Redis",
+        "Celery",
+        "Kubernetes",
+        "Git"
+      ],
+      "question_count": 1,
+      "question_skills": [
+        "kubernetes"
+      ],
+      "saved_path": "outputs\\eval_case_03_backend_postgres_alias_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=91.67 got=91.67",
+        "matched_skills_exact_match": "expected=['celery', 'django', 'docker', 'fastapi', 'git', 'linux', 'postgresql', 'python', 'redis', 'rest apis', 'sql'] got=['celery', 'django', 'docker', 'fastapi', 'git', 'linux', 'postgresql', 'python', 'redis', 'rest apis', 'sql']",
+        "missing_skills_exact_match": "expected=['kubernetes'] got=['kubernetes']",
+        "extra_skills_exact_match": "expected=[] got=[]",
+        "skill_counts_exact_match": "expected=(11, 12, 11, 1) got=(11, 12, 11, 1)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "1 questions; all 1 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_03_backend_postgres_alias_match_prep_sheet.md (1230 chars)."
+      }
+    },
+    {
+      "case_id": "case_04",
+      "pair_id": "frontend_js_ts_alias_match",
+      "tags": [
+        "partial_match",
+        "alias_js_ts"
+      ],
+      "target_role": "Frontend Engineer",
+      "resume_file": "resumes/resume_04_frontend_dev.txt",
+      "jd_file": "jds/jd_04_frontend_engineer.txt",
+      "expected_coverage_percent": 90.91,
+      "actual_coverage_percent": 90.91,
+      "expected_matched_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "actual_matched_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "expected_missing_skills": [
+        "node.js"
+      ],
+      "actual_missing_skills": [
+        "node.js"
+      ],
+      "expected_extra_resume_skills": [
+        "redux"
+      ],
+      "actual_extra_resume_skills": [
+        "redux"
+      ],
+      "resume_skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Redux",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "Jest",
+        "Git",
+        "REST APIs"
+      ],
+      "jd_skills": [
+        "JS",
+        "TS",
+        "React",
+        "HTML",
+        "CSS",
+        "Git",
+        "REST APIs",
+        "Next.js",
+        "Tailwind CSS",
+        "Jest",
+        "Node.js"
+      ],
+      "question_count": 1,
+      "question_skills": [
+        "node.js"
+      ],
+      "saved_path": "outputs\\eval_case_04_frontend_js_ts_alias_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=90.91 got=90.91",
+        "matched_skills_exact_match": "expected=['css', 'git', 'html', 'javascript', 'jest', 'next.js', 'react', 'rest apis', 'tailwind css', 'typescript'] got=['css', 'git', 'html', 'javascript', 'jest', 'next.js', 'react', 'rest apis', 'tailwind css', 'typescript']",
+        "missing_skills_exact_match": "expected=['node.js'] got=['node.js']",
+        "extra_skills_exact_match": "expected=['redux'] got=['redux']",
+        "skill_counts_exact_match": "expected=(11, 11, 10, 1) got=(11, 11, 10, 1)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "1 questions; all 1 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_04_frontend_js_ts_alias_match_prep_sheet.md (1029 chars)."
+      }
+    },
+    {
+      "case_id": "case_05",
+      "pair_id": "devops_k8s_alias_match",
+      "tags": [
+        "strong_match",
+        "alias_k8s"
+      ],
+      "target_role": "DevOps Engineer",
+      "resume_file": "resumes/resume_05_devops_engineer.txt",
+      "jd_file": "jds/jd_05_devops_engineer.txt",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_matched_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "actual_matched_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "expected_extra_resume_skills": [],
+      "actual_extra_resume_skills": [],
+      "resume_skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Jenkins",
+        "Linux",
+        "Bash",
+        "Python",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "CI/CD"
+      ],
+      "jd_skills": [
+        "Docker",
+        "K8s",
+        "AWS",
+        "Terraform",
+        "Linux",
+        "CI/CD",
+        "Git",
+        "Python",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Bash"
+      ],
+      "question_count": 12,
+      "question_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "saved_path": "outputs\\eval_case_05_devops_k8s_alias_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=100.0 got=100.0",
+        "matched_skills_exact_match": "expected=['aws', 'bash', 'ci/cd', 'docker', 'git', 'grafana', 'jenkins', 'kubernetes', 'linux', 'prometheus', 'python', 'terraform'] got=['aws', 'bash', 'ci/cd', 'docker', 'git', 'grafana', 'jenkins', 'kubernetes', 'linux', 'prometheus', 'python', 'terraform']",
+        "missing_skills_exact_match": "expected=[] got=[]",
+        "extra_skills_exact_match": "expected=[] got=[]",
+        "skill_counts_exact_match": "expected=(12, 12, 12, 0) got=(12, 12, 12, 0)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "12 questions for zero-gap case.",
+        "prep_sheet_saved": "Verified eval_case_05_devops_k8s_alias_match_prep_sheet.md (5275 chars)."
+      }
+    },
+    {
+      "case_id": "case_06",
+      "pair_id": "java_developer_partial_match",
+      "tags": [
+        "partial_match",
+        "missing_kafka"
+      ],
+      "target_role": "Java Developer",
+      "resume_file": "resumes/resume_06_java_developer.txt",
+      "jd_file": "jds/jd_06_java_developer.txt",
+      "expected_coverage_percent": 91.67,
+      "actual_coverage_percent": 91.67,
+      "expected_matched_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "kafka"
+      ],
+      "actual_missing_skills": [
+        "kafka"
+      ],
+      "expected_extra_resume_skills": [],
+      "actual_extra_resume_skills": [],
+      "resume_skills": [
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "MySQL",
+        "REST APIs",
+        "Maven",
+        "JUnit",
+        "Docker",
+        "Microservices",
+        "SQL",
+        "Git"
+      ],
+      "jd_skills": [
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "MySQL",
+        "REST APIs",
+        "Maven",
+        "Git",
+        "Microservices",
+        "Docker",
+        "JUnit",
+        "SQL",
+        "Kafka"
+      ],
+      "question_count": 1,
+      "question_skills": [
+        "kafka"
+      ],
+      "saved_path": "outputs\\eval_case_06_java_developer_partial_match_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=91.67 got=91.67",
+        "matched_skills_exact_match": "expected=['docker', 'git', 'hibernate', 'java', 'junit', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot', 'sql'] got=['docker', 'git', 'hibernate', 'java', 'junit', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot', 'sql']",
+        "missing_skills_exact_match": "expected=['kafka'] got=['kafka']",
+        "extra_skills_exact_match": "expected=[] got=[]",
+        "skill_counts_exact_match": "expected=(11, 12, 11, 1) got=(11, 12, 11, 1)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "1 questions; all 1 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_06_java_developer_partial_match_prep_sheet.md (1146 chars)."
+      }
+    },
+    {
+      "case_id": "case_07",
+      "pair_id": "data_analyst_resume_vs_ml_jd",
+      "tags": [
+        "cross_role",
+        "low_match"
+      ],
+      "target_role": "Machine Learning Engineer",
+      "resume_file": "resumes/resume_01_data_analyst.txt",
+      "jd_file": "jds/jd_02_ml_engineer.txt",
+      "expected_coverage_percent": 25.0,
+      "actual_coverage_percent": 25.0,
+      "expected_matched_skills": [
+        "git",
+        "python",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "git",
+        "python",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "actual_missing_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "expected_extra_resume_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "actual_extra_resume_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "resume_skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "A/B Testing",
+        "Data Cleaning",
+        "Git"
+      ],
+      "jd_skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Machine Learning",
+        "Deep Learning",
+        "MLOps",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Git"
+      ],
+      "question_count": 9,
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "saved_path": "outputs\\eval_case_07_data_analyst_resume_vs_ml_jd_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=25.0 got=25.0",
+        "matched_skills_exact_match": "expected=['git', 'python', 'sql'] got=['git', 'python', 'sql']",
+        "missing_skills_exact_match": "expected=['aws', 'deep learning', 'docker', 'kubernetes', 'machine learning', 'mlops', 'pytorch', 'scikit-learn', 'tensorflow'] got=['aws', 'deep learning', 'docker', 'kubernetes', 'machine learning', 'mlops', 'pytorch', 'scikit-learn', 'tensorflow']",
+        "extra_skills_exact_match": "expected=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'statistics', 'tableau'] got=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'statistics', 'tableau']",
+        "skill_counts_exact_match": "expected=(10, 12, 3, 9) got=(10, 12, 3, 9)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "9 questions; all 9 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_07_data_analyst_resume_vs_ml_jd_prep_sheet.md (3942 chars)."
+      }
+    },
+    {
+      "case_id": "case_08",
+      "pair_id": "ml_resume_vs_backend_jd",
+      "tags": [
+        "cross_role",
+        "partial_match"
+      ],
+      "target_role": "Backend Developer",
+      "resume_file": "resumes/resume_02_ml_engineer.txt",
+      "jd_file": "jds/jd_03_backend_dev.txt",
+      "expected_coverage_percent": 41.67,
+      "actual_coverage_percent": 41.67,
+      "expected_matched_skills": [
+        "docker",
+        "git",
+        "kubernetes",
+        "python",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "docker",
+        "git",
+        "kubernetes",
+        "python",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "actual_missing_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "expected_extra_resume_skills": [
+        "aws",
+        "deep learning",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "actual_extra_resume_skills": [
+        "aws",
+        "deep learning",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "resume_skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Machine Learning",
+        "Deep Learning",
+        "MLOps",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Git"
+      ],
+      "jd_skills": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Postgres",
+        "Docker",
+        "REST APIs",
+        "SQL",
+        "Linux",
+        "Redis",
+        "Celery",
+        "Kubernetes",
+        "Git"
+      ],
+      "question_count": 7,
+      "question_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "saved_path": "outputs\\eval_case_08_ml_resume_vs_backend_jd_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=41.67 got=41.67",
+        "matched_skills_exact_match": "expected=['docker', 'git', 'kubernetes', 'python', 'sql'] got=['docker', 'git', 'kubernetes', 'python', 'sql']",
+        "missing_skills_exact_match": "expected=['celery', 'django', 'fastapi', 'linux', 'postgresql', 'redis', 'rest apis'] got=['celery', 'django', 'fastapi', 'linux', 'postgresql', 'redis', 'rest apis']",
+        "extra_skills_exact_match": "expected=['aws', 'deep learning', 'machine learning', 'mlops', 'pytorch', 'scikit-learn', 'tensorflow'] got=['aws', 'deep learning', 'machine learning', 'mlops', 'pytorch', 'scikit-learn', 'tensorflow']",
+        "skill_counts_exact_match": "expected=(12, 12, 5, 7) got=(12, 12, 5, 7)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "7 questions; all 7 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_08_ml_resume_vs_backend_jd_prep_sheet.md (3379 chars)."
+      }
+    },
+    {
+      "case_id": "case_09",
+      "pair_id": "backend_resume_vs_data_analyst_jd",
+      "tags": [
+        "cross_role",
+        "low_match"
+      ],
+      "target_role": "Data Analyst",
+      "resume_file": "resumes/resume_03_backend_dev.txt",
+      "jd_file": "jds/jd_01_data_analyst.txt",
+      "expected_coverage_percent": 22.22,
+      "actual_coverage_percent": 22.22,
+      "expected_matched_skills": [
+        "python",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "python",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "actual_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "expected_extra_resume_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "actual_extra_resume_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "resume_skills": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "Docker",
+        "REST APIs",
+        "SQL",
+        "Linux",
+        "Git"
+      ],
+      "jd_skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "A/B Testing",
+        "Data Cleaning"
+      ],
+      "question_count": 7,
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "saved_path": "outputs\\eval_case_09_backend_resume_vs_data_analyst_jd_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=22.22 got=22.22",
+        "matched_skills_exact_match": "expected=['python', 'sql'] got=['python', 'sql']",
+        "missing_skills_exact_match": "expected=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'statistics', 'tableau'] got=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'statistics', 'tableau']",
+        "extra_skills_exact_match": "expected=['celery', 'django', 'docker', 'fastapi', 'git', 'linux', 'postgresql', 'redis', 'rest apis'] got=['celery', 'django', 'docker', 'fastapi', 'git', 'linux', 'postgresql', 'redis', 'rest apis']",
+        "skill_counts_exact_match": "expected=(11, 9, 2, 7) got=(11, 9, 2, 7)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "7 questions; all 7 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_09_backend_resume_vs_data_analyst_jd_prep_sheet.md (2897 chars)."
+      }
+    },
+    {
+      "case_id": "case_10",
+      "pair_id": "frontend_resume_vs_data_analyst_jd_zero",
+      "tags": [
+        "cross_role",
+        "zero_overlap"
+      ],
+      "target_role": "Data Analyst",
+      "resume_file": "resumes/resume_04_frontend_dev.txt",
+      "jd_file": "jds/jd_01_data_analyst.txt",
+      "expected_coverage_percent": 0.0,
+      "actual_coverage_percent": 0.0,
+      "expected_matched_skills": [],
+      "actual_matched_skills": [],
+      "expected_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "actual_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "expected_extra_resume_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "redux",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "actual_extra_resume_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "redux",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "resume_skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Redux",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "Jest",
+        "Git",
+        "REST APIs"
+      ],
+      "jd_skills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Excel",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "A/B Testing",
+        "Data Cleaning"
+      ],
+      "question_count": 9,
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "saved_path": "outputs\\eval_case_10_frontend_resume_vs_data_analyst_jd_zero_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=0.0 got=0.0",
+        "matched_skills_exact_match": "expected=[] got=[]",
+        "missing_skills_exact_match": "expected=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'python', 'sql', 'statistics', 'tableau'] got=['a/b testing', 'data cleaning', 'excel', 'pandas', 'power bi', 'python', 'sql', 'statistics', 'tableau']",
+        "extra_skills_exact_match": "expected=['css', 'git', 'html', 'javascript', 'jest', 'next.js', 'react', 'redux', 'rest apis', 'tailwind css', 'typescript'] got=['css', 'git', 'html', 'javascript', 'jest', 'next.js', 'react', 'redux', 'rest apis', 'tailwind css', 'typescript']",
+        "skill_counts_exact_match": "expected=(11, 9, 0, 9) got=(11, 9, 0, 9)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "9 questions; all 9 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_10_frontend_resume_vs_data_analyst_jd_zero_prep_sheet.md (3744 chars)."
+      }
+    },
+    {
+      "case_id": "case_11",
+      "pair_id": "devops_resume_vs_java_jd",
+      "tags": [
+        "cross_role",
+        "low_match"
+      ],
+      "target_role": "Java Developer",
+      "resume_file": "resumes/resume_05_devops_engineer.txt",
+      "jd_file": "jds/jd_06_java_developer.txt",
+      "expected_coverage_percent": 16.67,
+      "actual_coverage_percent": 16.67,
+      "expected_matched_skills": [
+        "docker",
+        "git"
+      ],
+      "actual_matched_skills": [
+        "docker",
+        "git"
+      ],
+      "expected_missing_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "actual_missing_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "expected_extra_resume_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "actual_extra_resume_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "resume_skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Jenkins",
+        "Linux",
+        "Bash",
+        "Python",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "CI/CD"
+      ],
+      "jd_skills": [
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "MySQL",
+        "REST APIs",
+        "Maven",
+        "Git",
+        "Microservices",
+        "Docker",
+        "JUnit",
+        "SQL",
+        "Kafka"
+      ],
+      "question_count": 10,
+      "question_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "saved_path": "outputs\\eval_case_11_devops_resume_vs_java_jd_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=16.67 got=16.67",
+        "matched_skills_exact_match": "expected=['docker', 'git'] got=['docker', 'git']",
+        "missing_skills_exact_match": "expected=['hibernate', 'java', 'junit', 'kafka', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot', 'sql'] got=['hibernate', 'java', 'junit', 'kafka', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot', 'sql']",
+        "extra_skills_exact_match": "expected=['aws', 'bash', 'ci/cd', 'grafana', 'jenkins', 'kubernetes', 'linux', 'prometheus', 'python', 'terraform'] got=['aws', 'bash', 'ci/cd', 'grafana', 'jenkins', 'kubernetes', 'linux', 'prometheus', 'python', 'terraform']",
+        "skill_counts_exact_match": "expected=(12, 12, 2, 10) got=(12, 12, 2, 10)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "10 questions; all 10 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_11_devops_resume_vs_java_jd_prep_sheet.md (3963 chars)."
+      }
+    },
+    {
+      "case_id": "case_12",
+      "pair_id": "java_resume_vs_ml_jd",
+      "tags": [
+        "cross_role",
+        "low_match"
+      ],
+      "target_role": "Machine Learning Engineer",
+      "resume_file": "resumes/resume_06_java_developer.txt",
+      "jd_file": "jds/jd_02_ml_engineer.txt",
+      "expected_coverage_percent": 25.0,
+      "actual_coverage_percent": 25.0,
+      "expected_matched_skills": [
+        "docker",
+        "git",
+        "sql"
+      ],
+      "actual_matched_skills": [
+        "docker",
+        "git",
+        "sql"
+      ],
+      "expected_missing_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "actual_missing_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "expected_extra_resume_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot"
+      ],
+      "actual_extra_resume_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot"
+      ],
+      "resume_skills": [
+        "Java",
+        "Spring Boot",
+        "Hibernate",
+        "MySQL",
+        "REST APIs",
+        "Maven",
+        "JUnit",
+        "Docker",
+        "Microservices",
+        "SQL",
+        "Git"
+      ],
+      "jd_skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Machine Learning",
+        "Deep Learning",
+        "MLOps",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Git"
+      ],
+      "question_count": 9,
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "saved_path": "outputs\\eval_case_12_java_resume_vs_ml_jd_prep_sheet.md",
+      "prompt_versions": {
+        "resume-extract-skills": "local-v2",
+        "jd-extract-skills": "local-v2",
+        "generate-interview-questions": "local-v2"
+      },
+      "trace_id": null,
+      "trace_url": null,
+      "error": null,
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      },
+      "score_comments": {
+        "coverage_exact_match": "expected=25.0 got=25.0",
+        "matched_skills_exact_match": "expected=['docker', 'git', 'sql'] got=['docker', 'git', 'sql']",
+        "missing_skills_exact_match": "expected=['aws', 'deep learning', 'kubernetes', 'machine learning', 'mlops', 'python', 'pytorch', 'scikit-learn', 'tensorflow'] got=['aws', 'deep learning', 'kubernetes', 'machine learning', 'mlops', 'python', 'pytorch', 'scikit-learn', 'tensorflow']",
+        "extra_skills_exact_match": "expected=['hibernate', 'java', 'junit', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot'] got=['hibernate', 'java', 'junit', 'maven', 'microservices', 'mysql', 'rest apis', 'spring boot']",
+        "skill_counts_exact_match": "expected=(11, 12, 3, 9) got=(11, 12, 3, 9)",
+        "extraction_exact_match": "resume_diff={'missing_from_output': [], 'unexpected_in_output': []} jd_diff={'missing_from_output': [], 'unexpected_in_output': []}",
+        "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
+        "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
+        "gap_targeted_questions": "9 questions; all 9 missing skill(s) targeted.",
+        "prep_sheet_saved": "Verified eval_case_12_java_resume_vs_ml_jd_prep_sheet.md (3946 chars)."
+      }
+    }
+  ]
+}

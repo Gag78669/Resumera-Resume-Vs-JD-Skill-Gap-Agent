@@ -1,0 +1,19 @@
+AARAV MEHTA
+Data Analyst | Bengaluru, India | aarav.mehta@example.com | +91-90000-00001
+
+SUMMARY
+Data analyst with 2 years of experience turning business questions into clear dashboards and evidence-based recommendations.
+
+SKILLS
+SQL, Python, Pandas, Excel, Tableau, Power BI, Statistics, A/B Testing, Data Cleaning, Git
+
+EXPERIENCE
+Junior Data Analyst - RetailPulse Analytics (2024 - Present)
+- Wrote SQL queries against sales databases to build weekly reporting for category managers.
+- Cleaned and transformed raw transaction exports with Python and Pandas.
+- Built interactive Tableau dashboards and Excel trackers used by regional teams.
+- Designed and analysed A/B Testing experiments for checkout page changes.
+- Used Git to version analysis scripts and dashboard documentation.
+
+EDUCATION
+B.Sc. in Statistics, Example University, 2024

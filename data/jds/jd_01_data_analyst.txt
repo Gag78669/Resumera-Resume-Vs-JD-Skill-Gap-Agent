@@ -1,0 +1,19 @@
+Job Title: Data Analyst
+Company: Northstar Retail Group
+Location: Bengaluru (Hybrid)
+
+About the Role
+We are looking for a Data Analyst to support category and growth teams with reliable reporting and experiment analysis.
+
+Required Skills
+- SQL
+- Python
+- Pandas
+- Excel
+- Tableau
+- Power BI
+- Statistics
+- A/B Testing
+
+Preferred Skills
+- Data Cleaning

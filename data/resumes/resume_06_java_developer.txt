@@ -1,0 +1,19 @@
+ANANYA NAIR
+Java Developer | Kochi, India | ananya.nair@example.com | +91-90000-00006
+
+SUMMARY
+Java developer with 2 years of experience building services and REST APIs for financial applications.
+
+SKILLS
+Java, Spring Boot, Hibernate, MySQL, REST APIs, Maven, JUnit, Docker, Microservices, SQL, Git
+
+EXPERIENCE
+Java Developer - FinEdge Solutions (2024 - Present)
+- Developed Microservices with Spring Boot and Java for a payments module.
+- Persisted entities with Hibernate and wrote SQL queries against MySQL.
+- Exposed REST APIs and built projects with Maven.
+- Added automated tests with JUnit and packaged services with Docker.
+- Used Git for version control.
+
+EDUCATION
+B.Tech in Computer Science, Example State University, 2024

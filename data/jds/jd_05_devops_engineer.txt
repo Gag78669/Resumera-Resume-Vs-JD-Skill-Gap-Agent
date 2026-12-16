@@ -1,0 +1,22 @@
+Job Title: DevOps Engineer
+Company: CloudBridge Systems
+Location: Gurugram (Hybrid)
+
+About the Role
+Help us automate infrastructure and deployments and keep production systems observable.
+
+Required Skills
+- Docker
+- K8s
+- AWS
+- Terraform
+- Linux
+- CI/CD
+- Git
+- Python
+
+Preferred Skills
+- Jenkins
+- Prometheus
+- Grafana
+- Bash

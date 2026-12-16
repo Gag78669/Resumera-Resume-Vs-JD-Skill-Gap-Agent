@@ -1,0 +1,189 @@
+{
+  "run_name": "baseline-before-fix",
+  "experiment_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6",
+  "experiment_id": "ab008446dfe41bc6",
+  "eval_summary": "eval_summary.json",
+  "experiment_export": "experiment.json",
+  "traces": [
+    {
+      "case_id": "case_01",
+      "trace_id": "9d609a7836ae4eb11cb9fa02eb2c6e52",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/9d609a7836ae4eb11cb9fa02eb2c6e52",
+      "trace_json": "traces/case_01.json",
+      "trace_tree_txt": "traces/case_01_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 25.835,
+      "tokens": {
+        "input": 844,
+        "output": 872,
+        "total": 1716
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_02",
+      "trace_id": "bdcdc142e3688e049026a8a5bfc4b96a",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/bdcdc142e3688e049026a8a5bfc4b96a",
+      "trace_json": "traces/case_02.json",
+      "trace_tree_txt": "traces/case_02_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 16.782,
+      "tokens": {
+        "input": 871,
+        "output": 396,
+        "total": 1267
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_03",
+      "trace_id": "eeb4f52e3ee3da7667eec1596f4c00b9",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/eeb4f52e3ee3da7667eec1596f4c00b9",
+      "trace_json": "traces/case_03.json",
+      "trace_tree_txt": "traces/case_03_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 21.013,
+      "tokens": {
+        "input": 845,
+        "output": 345,
+        "total": 1190
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_04",
+      "trace_id": "2416cd6b3b30dda84c2908a12c52c052",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/2416cd6b3b30dda84c2908a12c52c052",
+      "trace_json": "traces/case_04.json",
+      "trace_tree_txt": "traces/case_04_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 22.913,
+      "tokens": {
+        "input": 842,
+        "output": 338,
+        "total": 1180
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_05",
+      "trace_id": "6a904ff4cf9334c3c4b1502e46e84692",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6a904ff4cf9334c3c4b1502e46e84692",
+      "trace_json": "traces/case_05.json",
+      "trace_tree_txt": "traces/case_05_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 37.766,
+      "tokens": {
+        "input": 853,
+        "output": 1182,
+        "total": 2035
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_06",
+      "trace_id": "602bd4dbad955603455a7808f8f42c82",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/602bd4dbad955603455a7808f8f42c82",
+      "trace_json": "traces/case_06.json",
+      "trace_tree_txt": "traces/case_06_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 21.523,
+      "tokens": {
+        "input": 831,
+        "output": 346,
+        "total": 1177
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_07",
+      "trace_id": "6eb6b11ad15f844fd3389d79a58720e9",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6eb6b11ad15f844fd3389d79a58720e9",
+      "trace_json": "traces/case_07.json",
+      "trace_tree_txt": "traces/case_07_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 33.301,
+      "tokens": {
+        "input": 860,
+        "output": 967,
+        "total": 1827
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_08",
+      "trace_id": "95cde329d209aa433f47a233c4d3d324",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/95cde329d209aa433f47a233c4d3d324",
+      "trace_json": "traces/case_08.json",
+      "trace_tree_txt": "traces/case_08_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 30.578,
+      "tokens": {
+        "input": 859,
+        "output": 804,
+        "total": 1663
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_09",
+      "trace_id": "b61f4f0b77fb6667394c472c41c7f8f3",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/b61f4f0b77fb6667394c472c41c7f8f3",
+      "trace_json": "traces/case_09.json",
+      "trace_tree_txt": "traces/case_09_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 30.6,
+      "tokens": {
+        "input": 835,
+        "output": 828,
+        "total": 1663
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_10",
+      "trace_id": "cc7404cfe762b9d4f7924692a0629983",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/cc7404cfe762b9d4f7924692a0629983",
+      "trace_json": "traces/case_10.json",
+      "trace_tree_txt": "traces/case_10_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 31.862,
+      "tokens": {
+        "input": 832,
+        "output": 913,
+        "total": 1745
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_11",
+      "trace_id": "e34865ed5e98f7706b017ccf1269cb39",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/e34865ed5e98f7706b017ccf1269cb39",
+      "trace_json": "traces/case_11.json",
+      "trace_tree_txt": "traces/case_11_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 30.624,
+      "tokens": {
+        "input": 841,
+        "output": 1039,
+        "total": 1880
+      },
+      "scores_attached": 10
+    },
+    {
+      "case_id": "case_12",
+      "trace_id": "1c16e56040f0e6c8e66164c89b4731a6",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/1c16e56040f0e6c8e66164c89b4731a6",
+      "trace_json": "traces/case_12.json",
+      "trace_tree_txt": "traces/case_12_tree.txt",
+      "observation_count": 22,
+      "total_latency_s": 29.374,
+      "tokens": {
+        "input": 844,
+        "output": 973,
+        "total": 1817
+      },
+      "scores_attached": 10
+    }
+  ]
+}

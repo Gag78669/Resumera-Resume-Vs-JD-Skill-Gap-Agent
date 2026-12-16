@@ -1,0 +1,44 @@
+[
+  {
+    "pair_id": "demo_data_analyst_strong_match",
+    "resume_file": "resumes/resume_01_data_analyst.txt",
+    "jd_file": "jds/jd_01_data_analyst.txt",
+    "target_role": "Data Analyst",
+    "notes": "Strong match: Data Analytics resume vs Data Analyst JD."
+  },
+  {
+    "pair_id": "demo_ml_engineer_strong_match",
+    "resume_file": "resumes/resume_02_ml_engineer.txt",
+    "jd_file": "jds/jd_02_ml_engineer.txt",
+    "target_role": "Machine Learning Engineer",
+    "notes": "Strong match: ML Engineer resume vs ML Engineer JD."
+  },
+  {
+    "pair_id": "demo_backend_alias_match",
+    "resume_file": "resumes/resume_03_backend_dev.txt",
+    "jd_file": "jds/jd_03_backend_dev.txt",
+    "target_role": "Backend Developer",
+    "notes": "Tests alias canonicalization (Postgres -> PostgreSQL)."
+  },
+  {
+    "pair_id": "demo_frontend_alias_match",
+    "resume_file": "resumes/resume_04_frontend_dev.txt",
+    "jd_file": "jds/jd_04_frontend_engineer.txt",
+    "target_role": "Frontend Engineer",
+    "notes": "Tests alias canonicalization (JS/TS -> JavaScript/TypeScript) plus one missing skill (Node.js)."
+  },
+  {
+    "pair_id": "demo_devops_strong_match",
+    "resume_file": "resumes/resume_05_devops_engineer.txt",
+    "jd_file": "jds/jd_05_devops_engineer.txt",
+    "target_role": "DevOps Engineer",
+    "notes": "Tests alias canonicalization (K8s -> Kubernetes) with full coverage."
+  },
+  {
+    "pair_id": "demo_zero_overlap",
+    "resume_file": "resumes/resume_04_frontend_dev.txt",
+    "jd_file": "jds/jd_01_data_analyst.txt",
+    "target_role": "Data Analyst",
+    "notes": "Zero-overlap case: Frontend resume vs Data Analyst JD."
+  }
+]

@@ -1,0 +1,22 @@
+Job Title: Machine Learning Engineer
+Company: ModelWorks AI
+Location: Pune (Remote-friendly)
+
+About the Role
+Join our modelling team to build, evaluate, and operate machine learning systems in production.
+
+Required Skills
+- Python
+- PyTorch
+- TensorFlow
+- scikit-learn
+- Machine Learning
+- Deep Learning
+- MLOps
+- SQL
+- Docker
+
+Preferred Skills
+- Kubernetes
+- AWS
+- Git

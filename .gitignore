@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local secrets
+.env
+
+# Generated outputs (keep folder)
+outputs/*
+!outputs/.gitkeep
+eval/runs/*.console.log
+
+# Streamlit
+.streamlit/
+
+# OS
+Thumbs.db
+.DS_Store

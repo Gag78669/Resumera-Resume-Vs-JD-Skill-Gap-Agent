@@ -1,0 +1,19 @@
+ROHAN VERMA
+Backend Developer | Hyderabad, India | rohan.verma@example.com | +91-90000-00003
+
+SUMMARY
+Backend developer with 3 years of experience designing APIs, data models, and background job workflows.
+
+SKILLS
+Python, FastAPI, Django, PostgreSQL, Redis, Celery, Docker, REST APIs, SQL, Linux, Git
+
+EXPERIENCE
+Backend Developer - LedgerCloud (2023 - Present)
+- Built REST APIs with FastAPI and Django for a billing platform.
+- Modelled and queried PostgreSQL databases and tuned SQL queries for reporting endpoints.
+- Offloaded long-running jobs to Celery with Redis as the message broker.
+- Containerised services with Docker and deployed them on Linux servers.
+- Managed changes with Git and reviewed pull requests.
+
+EDUCATION
+B.E. in Information Technology, Example College of Engineering, 2023

@@ -1,0 +1,21 @@
+Job Title: Frontend Engineer
+Company: PixelForge Studio
+Location: Chennai (Hybrid)
+
+About the Role
+We are seeking a Frontend Engineer to deliver polished, accessible web experiences for our products.
+
+Required Skills
+- JS
+- TS
+- React
+- HTML
+- CSS
+- Git
+- REST APIs
+
+Preferred Skills
+- Next.js
+- Tailwind CSS
+- Jest
+- Node.js

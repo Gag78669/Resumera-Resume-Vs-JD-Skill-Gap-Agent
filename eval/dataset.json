@@ -1,0 +1,798 @@
+[
+  {
+    "id": "case_01",
+    "pair_id": "data_analyst_strong_match",
+    "resume_file": "resumes/resume_01_data_analyst.txt",
+    "jd_file": "jds/jd_01_data_analyst.txt",
+    "target_role": "Data Analyst",
+    "tags": [
+      "strong_match",
+      "data_analyst"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "git",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "normalized_jd_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "matched_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "missing_skills": [],
+      "extra_resume_skills": [
+        "git"
+      ],
+      "resume_skill_count": 10,
+      "jd_skill_count": 9,
+      "matched_count": 9,
+      "missing_count": 0,
+      "coverage_percent": 100.0,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_02",
+    "pair_id": "ml_engineer_strong_match",
+    "resume_file": "resumes/resume_02_ml_engineer.txt",
+    "jd_file": "jds/jd_02_ml_engineer.txt",
+    "target_role": "Machine Learning Engineer",
+    "tags": [
+      "strong_match",
+      "ml_engineer"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "normalized_jd_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "matched_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "missing_skills": [],
+      "extra_resume_skills": [],
+      "resume_skill_count": 12,
+      "jd_skill_count": 12,
+      "matched_count": 12,
+      "missing_count": 0,
+      "coverage_percent": 100.0,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_03",
+    "pair_id": "backend_postgres_alias_match",
+    "resume_file": "resumes/resume_03_backend_dev.txt",
+    "jd_file": "jds/jd_03_backend_dev.txt",
+    "target_role": "Backend Developer",
+    "tags": [
+      "strong_match",
+      "alias_postgres"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "normalized_jd_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "kubernetes",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "matched_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "missing_skills": [
+        "kubernetes"
+      ],
+      "extra_resume_skills": [],
+      "resume_skill_count": 11,
+      "jd_skill_count": 12,
+      "matched_count": 11,
+      "missing_count": 1,
+      "coverage_percent": 91.67,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_04",
+    "pair_id": "frontend_js_ts_alias_match",
+    "resume_file": "resumes/resume_04_frontend_dev.txt",
+    "jd_file": "jds/jd_04_frontend_engineer.txt",
+    "target_role": "Frontend Engineer",
+    "tags": [
+      "partial_match",
+      "alias_js_ts"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "redux",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "normalized_jd_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "node.js",
+        "react",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "matched_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "missing_skills": [
+        "node.js"
+      ],
+      "extra_resume_skills": [
+        "redux"
+      ],
+      "resume_skill_count": 11,
+      "jd_skill_count": 11,
+      "matched_count": 10,
+      "missing_count": 1,
+      "coverage_percent": 90.91,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_05",
+    "pair_id": "devops_k8s_alias_match",
+    "resume_file": "resumes/resume_05_devops_engineer.txt",
+    "jd_file": "jds/jd_05_devops_engineer.txt",
+    "target_role": "DevOps Engineer",
+    "tags": [
+      "strong_match",
+      "alias_k8s"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "normalized_jd_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "matched_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "missing_skills": [],
+      "extra_resume_skills": [],
+      "resume_skill_count": 12,
+      "jd_skill_count": 12,
+      "matched_count": 12,
+      "missing_count": 0,
+      "coverage_percent": 100.0,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_06",
+    "pair_id": "java_developer_partial_match",
+    "resume_file": "resumes/resume_06_java_developer.txt",
+    "jd_file": "jds/jd_06_java_developer.txt",
+    "target_role": "Java Developer",
+    "tags": [
+      "partial_match",
+      "missing_kafka"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "normalized_jd_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "matched_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "missing_skills": [
+        "kafka"
+      ],
+      "extra_resume_skills": [],
+      "resume_skill_count": 11,
+      "jd_skill_count": 12,
+      "matched_count": 11,
+      "missing_count": 1,
+      "coverage_percent": 91.67,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_07",
+    "pair_id": "data_analyst_resume_vs_ml_jd",
+    "resume_file": "resumes/resume_01_data_analyst.txt",
+    "jd_file": "jds/jd_02_ml_engineer.txt",
+    "target_role": "Machine Learning Engineer",
+    "tags": [
+      "cross_role",
+      "low_match"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "git",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "normalized_jd_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "matched_skills": [
+        "git",
+        "python",
+        "sql"
+      ],
+      "missing_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "extra_resume_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "resume_skill_count": 10,
+      "jd_skill_count": 12,
+      "matched_count": 3,
+      "missing_count": 9,
+      "coverage_percent": 25.0,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_08",
+    "pair_id": "ml_resume_vs_backend_jd",
+    "resume_file": "resumes/resume_02_ml_engineer.txt",
+    "jd_file": "jds/jd_03_backend_dev.txt",
+    "target_role": "Backend Developer",
+    "tags": [
+      "cross_role",
+      "partial_match"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "normalized_jd_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "kubernetes",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "matched_skills": [
+        "docker",
+        "git",
+        "kubernetes",
+        "python",
+        "sql"
+      ],
+      "missing_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "extra_resume_skills": [
+        "aws",
+        "deep learning",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "resume_skill_count": 12,
+      "jd_skill_count": 12,
+      "matched_count": 5,
+      "missing_count": 7,
+      "coverage_percent": 41.67,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_09",
+    "pair_id": "backend_resume_vs_data_analyst_jd",
+    "resume_file": "resumes/resume_03_backend_dev.txt",
+    "jd_file": "jds/jd_01_data_analyst.txt",
+    "target_role": "Data Analyst",
+    "tags": [
+      "cross_role",
+      "low_match"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "python",
+        "redis",
+        "rest apis",
+        "sql"
+      ],
+      "normalized_jd_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "matched_skills": [
+        "python",
+        "sql"
+      ],
+      "missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "extra_resume_skills": [
+        "celery",
+        "django",
+        "docker",
+        "fastapi",
+        "git",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "resume_skill_count": 11,
+      "jd_skill_count": 9,
+      "matched_count": 2,
+      "missing_count": 7,
+      "coverage_percent": 22.22,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_10",
+    "pair_id": "frontend_resume_vs_data_analyst_jd_zero",
+    "resume_file": "resumes/resume_04_frontend_dev.txt",
+    "jd_file": "jds/jd_01_data_analyst.txt",
+    "target_role": "Data Analyst",
+    "tags": [
+      "cross_role",
+      "zero_overlap"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "redux",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "normalized_jd_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "extra_resume_skills": [
+        "css",
+        "git",
+        "html",
+        "javascript",
+        "jest",
+        "next.js",
+        "react",
+        "redux",
+        "rest apis",
+        "tailwind css",
+        "typescript"
+      ],
+      "resume_skill_count": 11,
+      "jd_skill_count": 9,
+      "matched_count": 0,
+      "missing_count": 9,
+      "coverage_percent": 0.0,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_11",
+    "pair_id": "devops_resume_vs_java_jd",
+    "resume_file": "resumes/resume_05_devops_engineer.txt",
+    "jd_file": "jds/jd_06_java_developer.txt",
+    "target_role": "Java Developer",
+    "tags": [
+      "cross_role",
+      "low_match"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker",
+        "git",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "normalized_jd_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "matched_skills": [
+        "docker",
+        "git"
+      ],
+      "missing_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "extra_resume_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "grafana",
+        "jenkins",
+        "kubernetes",
+        "linux",
+        "prometheus",
+        "python",
+        "terraform"
+      ],
+      "resume_skill_count": 12,
+      "jd_skill_count": 12,
+      "matched_count": 2,
+      "missing_count": 10,
+      "coverage_percent": 16.67,
+      "empty_jd_skills": false
+    }
+  },
+  {
+    "id": "case_12",
+    "pair_id": "java_resume_vs_ml_jd",
+    "resume_file": "resumes/resume_06_java_developer.txt",
+    "jd_file": "jds/jd_02_ml_engineer.txt",
+    "target_role": "Machine Learning Engineer",
+    "tags": [
+      "cross_role",
+      "low_match"
+    ],
+    "expected": {
+      "normalized_resume_skills": [
+        "docker",
+        "git",
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "normalized_jd_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "sql",
+        "tensorflow"
+      ],
+      "matched_skills": [
+        "docker",
+        "git",
+        "sql"
+      ],
+      "missing_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "extra_resume_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot"
+      ],
+      "resume_skill_count": 11,
+      "jd_skill_count": 12,
+      "matched_count": 3,
+      "missing_count": 9,
+      "coverage_percent": 25.0,
+      "empty_jd_skills": false
+    }
+  }
+]

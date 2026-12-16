@@ -1,0 +1,18 @@
+KARAN SINGH
+DevOps Engineer | Gurugram, India | karan.singh@example.com | +91-90000-00005
+
+SUMMARY
+DevOps engineer with 3 years of experience automating infrastructure, deployments, and monitoring.
+
+SKILLS
+AWS, Docker, Kubernetes, Terraform, Jenkins, Linux, Bash, Python, Git, Prometheus, Grafana, CI/CD
+
+EXPERIENCE
+DevOps Engineer - CloudBridge Systems (2023 - Present)
+- Ran containerised workloads with Docker on Kubernetes clusters hosted on AWS.
+- Provisioned cloud infrastructure with Terraform.
+- Built CI/CD pipelines with Jenkins and automated scripts in Bash and Python.
+- Managed Linux servers, used Git for infrastructure changes, and monitored services with Prometheus and Grafana.
+
+EDUCATION
+B.Tech in Electronics and Communication, Example Technical University, 2023
