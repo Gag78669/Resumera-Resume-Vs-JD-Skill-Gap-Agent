@@ -11,10 +11,12 @@ __pycache__/
 # Generated outputs (keep folder)
 outputs/*
 !outputs/.gitkeep
+data/custom/*
+!data/custom/.gitkeep
 eval/runs/*.console.log
 
-# Streamlit
-.streamlit/
+# Streamlit local secrets (keep .streamlit/config.toml tracked)
+.streamlit/secrets.toml
 
 # OS
 Thumbs.db

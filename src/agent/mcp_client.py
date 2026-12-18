@@ -95,6 +95,14 @@ def _filter_allowed(all_tools: list[Any]) -> dict[str, Any]:
     return filtered
 
 
+def _unwrap_single_exception(exc: BaseException) -> BaseException:
+    """Unwrap nested single-leaf BaseExceptionGroups added by anyio TaskGroup teardown."""
+    current = exc
+    while isinstance(current, BaseExceptionGroup) and len(current.exceptions) == 1:
+        current = current.exceptions[0]
+    return current
+
+
 @asynccontextmanager
 async def open_pipeline_tools() -> AsyncIterator[tuple[MultiServerMCPClient, dict[str, Any]]]:
     """Open persistent stdio sessions for both MCP servers and yield the 4 tools.
@@ -103,14 +111,22 @@ async def open_pipeline_tools() -> AsyncIterator[tuple[MultiServerMCPClient, dic
     restarting npx/Python MCP servers on every individual tool call.
     """
     client = make_client()
-    async with AsyncExitStack() as stack:
-        fs_session = await stack.enter_async_context(client.session("filesystem"))
-        local_session = await stack.enter_async_context(client.session("resume_jd"))
+    try:
+        async with AsyncExitStack() as stack:
+            fs_session = await stack.enter_async_context(client.session("filesystem"))
+            local_session = await stack.enter_async_context(client.session("resume_jd"))
 
-        fs_tools = await load_mcp_tools(fs_session, server_name="filesystem")
-        local_tools = await load_mcp_tools(local_session, server_name="resume_jd")
-        tools = _filter_allowed([*fs_tools, *local_tools])
-        yield client, tools
+            fs_tools = await load_mcp_tools(fs_session, server_name="filesystem")
+            local_tools = await load_mcp_tools(local_session, server_name="resume_jd")
+            tools = _filter_allowed([*fs_tools, *local_tools])
+            yield client, tools
+    except BaseExceptionGroup as eg:
+        leaf = _unwrap_single_exception(eg)
+        if leaf is not eg:
+            if leaf.__cause__ is not None:
+                raise leaf
+            raise leaf from None
+        raise
 
 
 async def load_pipeline_tools() -> tuple[MultiServerMCPClient, dict[str, Any]]:

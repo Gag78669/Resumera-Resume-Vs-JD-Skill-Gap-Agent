@@ -12,7 +12,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.skills import canonicalize_skill, compute_overlap, normalize_skills  # noqa: E402
+from src.skills import (  # noqa: E402
+    canonicalize_skill,
+    compute_overlap,
+    explain_canonicalization,
+    normalize_skills,
+)
 
 
 def test_alias_canonicalization() -> None:
@@ -31,6 +36,30 @@ def test_alias_canonicalization() -> None:
     assert canonicalize_skill("NextJS") == "next.js"
     assert canonicalize_skill("Tailwind") == "tailwind css"
     assert canonicalize_skill("A/B testing") == "a/b testing"
+    assert canonicalize_skill("React.js") == "react"
+    assert canonicalize_skill("VueJS") == "vue.js"
+    assert canonicalize_skill("Golang") == "go"
+    assert canonicalize_skill("C#") == "c#"
+    assert canonicalize_skill("cpp") == "c++"
+    assert canonicalize_skill(".NET") == ".net"
+    assert canonicalize_skill("ASP.NET") == ".net"
+    assert canonicalize_skill("Google Cloud") == "gcp"
+    assert canonicalize_skill("LLMs") == "llm"
+    assert canonicalize_skill("Retrieval-Augmented Generation") == "rag"
+    assert canonicalize_skill("Stable Diffusion XL (SDXL)") == "diffusion models"
+    assert canonicalize_skill("Diffusion") == "diffusion models"
+    assert canonicalize_skill("LoRA fine-tuning") == "fine-tuning"
+    assert canonicalize_skill("SLMs") == "slm"
+
+
+def test_explain_canonicalization_flags_aliases() -> None:
+    explained = explain_canonicalization(["JS", "React", "Postgres", "Python"])
+    assert explained == [
+        {"raw": "JS", "canonical": "javascript", "aliased": True},
+        {"raw": "React", "canonical": "react", "aliased": False},
+        {"raw": "Postgres", "canonical": "postgresql", "aliased": True},
+        {"raw": "Python", "canonical": "python", "aliased": False},
+    ]
 
 
 def test_normalize_skills_dedupes_and_sorts() -> None:

@@ -1,4 +1,4 @@
-# Project 9 — Resume vs. JD Skill Gap & Interview Prep Agent
+# Resumera — Resume vs. JD Skill Gap & Interview Prep Agent
 
 > **Demo video (5–10 min):** `TODO — paste the Google Drive link here (share: Anyone with the link – Viewer)`  
 > Walkthrough script + recording checklist: [`docs/demo_video_script.md`](docs/demo_video_script.md)
@@ -7,20 +7,22 @@
 
 | Field | Value |
 |---|---|
+| **Project name** | **Resumera** (`Project 9 — Resume vs. JD Skill Gap & Interview Prep Agent`) |
 | **Track** | Agent |
-| **Project** | Project 9 — Resume vs. JD Skill Gap & Interview Prep Agent |
 | **Orchestration pattern** | Sequential Plan-and-Execute, deterministic 3-node LangGraph (`extract_skills → score_gap → generate_questions`), `recursion_limit=6` |
-| **Local 4B model** | Ollama **`qwen3:4b`** (`num_ctx=8192`, `temperature=0`, `seed=42`); any pulled 4B model can be selected with `OLLAMA_MODEL` (e.g. `gemma3:4b`) |
+| **Local 4B model** | Ollama **`qwen3:4b`** (`num_ctx=8192`, `num_predict=3072`, `temperature=0`, `seed=42`); any pulled 4B model can be selected with `OLLAMA_MODEL` (e.g. `gemma3:4b`) |
 | **MCP servers** | Official Filesystem MCP server (stdio) + local FastMCP server (stdio) |
 | **Active tools (capped at ≤ 4)** | `list_directory`, `read_text_file`, `compute_skill_overlap`, `save_prep_sheet` |
-| **Observability** | Langfuse `CallbackHandler` traces (session_id, tags, metadata, tool spans, generations, latency, tokens), Langfuse Prompt Management, Langfuse Dataset experiment |
+| **Observability** | Langfuse `CallbackHandler` traces (`session_id`, tags, metadata, tool spans, generations, latency, tokens), Langfuse Prompt Management, Langfuse Dataset experiment |
 
-The agent takes one resume and one job description as input, reads them through the official
-Filesystem MCP server, extracts the explicitly listed skills with a local 4B Ollama model,
-computes an exact deterministic skill overlap, and generates a gap-targeted interview prep
-sheet (questions + study plan + downloadable Markdown) which is saved to disk through a local
-FastMCP tool. Every step is traced to Langfuse and the same pipeline is scored deterministically
-on a 12-case Langfuse Dataset.
+Resumera takes one resume (uploaded `.pdf`/`.txt`/`.md` or pasted text) and one job description
+(extracted automatically from a public job URL or pasted/uploaded), stages them cleanly under
+`data/`, reads them through the official Filesystem MCP server, extracts explicitly listed or
+prose skills with a local 4B Ollama model, computes an exact deterministic skill overlap, and
+generates a gap-targeted interview prep sheet (what is missing, what to prepare, practice questions,
+interactive study checklist, resume improvement suggestions, and downloadable Markdown) saved through
+a local FastMCP tool. Every step is traced to Langfuse and the same pipeline is scored
+deterministically on a 12-case Langfuse Dataset.
 
 ---
 
@@ -30,11 +32,11 @@ Candidates and career coaches compare resumes to job descriptions by hand: it is
 misread keyword coverage, miss real gaps, or practise generic questions instead of preparing
 for the gaps. This agent automates the full loop:
 
-1. **Read** a resume and JD from the sandboxed `data/` directory via the official Filesystem MCP server.
-2. **Extract** explicitly listed skills with a local 4B Ollama model using Pydantic structured output.
-3. **Score** coverage with deterministic alias-aware canonicalization (`Postgres → postgresql`, `JS → javascript`, `TS → typescript`, `K8s → kubernetes`, …).
-4. **Prepare** targeted interview questions (every missing skill + matched-skill validation questions) and study plan.
-5. **Save** a Markdown prep sheet under `outputs/<pair_id>_prep_sheet.md` and show it in Streamlit with a download button.
+1. **Ingest & Read** a resume (`.pdf`/`.txt`/`.md`/paste) and job description (live public JD URL via `src/jd_fetcher.py`, file upload, or paste), staged under `data/` and read through the sandboxed official Filesystem MCP server (keeping active agent MCP tools strictly at `≤ 4`).
+2. **Extract** skills with a local 4B Ollama model using Pydantic structured output (with prose-JD support and verbatim grounding guardrails).
+3. **Score** coverage with deterministic alias-aware canonicalization (`Postgres → postgresql`, `JS → javascript`, `TS → typescript`, `K8s → kubernetes`, `RAG → rag`, `SLM → slm`, `LoRA fine-tuning → fine-tuning`, …).
+4. **Prepare & Act** with gap-targeted interview questions (every missing skill + matched-skill validation questions), per-question `what_to_prepare` topics, an interactive study checklist, and tailored `resume_suggestions`.
+5. **Visualize & Save** a readiness tier, Apache ECharts skill breakdown, and Markdown prep sheet under `outputs/<pair_id>_prep_sheet.md` with a one-click download button.
 
 The 4B model is only used for language extraction and question wording; **all arithmetic,
 alias handling, matching, and pass/fail evaluation is deterministic Python**.
@@ -81,9 +83,9 @@ are discarded.
 
 | Node | What it does | LLM? | MCP tools used |
 |---|---|---|---|
-| `extract_skills` | Derives target role; renders versioned prompts; extracts skills from resume and JD via `SkillExtraction` structured output; validates every extracted skill literally appears in the source document (with one repair retry) | `qwen3:4b` | `list_directory`, `read_text_file` |
+| `extract_skills` | Derives target role; renders versioned prompts (selecting the prose-JD extractor when no explicit skills header is present); extracts skills from resume and JD via `SkillExtraction` structured output; validates grounding + prose atomicity + explicit section completeness (with one repair retry and grounded-atomic fallback for prose JDs) | `qwen3:4b` | `list_directory`, `read_text_file` |
 | `score_gap` | Validates tool payload as `OverlapResult`; stores matched/missing/extra skills, counts and coverage | No | `compute_skill_overlap` |
-| `generate_questions` | Builds deterministic question target plan (all missing skills + up to 2 matched validation skills; zero-gap cases use 4 matched skills); generates `InterviewPrepSheet`; fixes deterministic fields + factual summary; renders Markdown; saves it | `qwen3:4b` | `save_prep_sheet` |
+| `generate_questions` | Builds explicit `(MISSING)` vs `(MATCHED)` question target plan (all missing skills + up to 2 matched validation skills; zero-gap cases use 4 matched skills); generates questions, `what_to_prepare` guidance, 3–4 step `study_plan`, and `resume_suggestions` (with one repair retry + deterministic fallback); renders Markdown and saves it | `qwen3:4b` | `save_prep_sheet` |
 
 ### Prompts and prompt versions
 
@@ -92,6 +94,7 @@ Management** by `scripts/upload_prompts.py`:
 
 - `resume-extract-skills`
 - `jd-extract-skills`
+- `jd-extract-skills-prose`
 - `generate-interview-questions`
 
 At runtime `render_prompt()` fetches the `production` label from Langfuse first and falls back
@@ -106,24 +109,29 @@ version numbers, which start at `1` for the first upload.)
 ## 3. Repository structure
 
 ```text
-gagan-agent-capstone/
+Resumera-Resume-Vs-JD-Skill-Gap-Agent/
 ├── README.md
 ├── .env.example                 # all config keys (copy to .env)
+├── .streamlit/config.toml       # dual-mode light/dark Streamlit theme + chart palette
+├── .github/workflows/ci.yml     # automated test CI workflow (7 deterministic test suites)
 ├── requirements.txt             # pinned dependencies
 ├── data/
 │   ├── README.md                # provenance + de-identification caveats
 │   ├── resumes/                 # 6 curated synthetic .txt resumes
 │   ├── jds/                     # 6 curated synthetic .txt job descriptions
+│   ├── custom/                  # gitignored staging folder for UI uploads & fetched JD links
 │   └── sample_queries.json      # 6 demo scenarios shown in Streamlit
 ├── src/
-│   ├── config.py                # Ollama 4B config, Langfuse singleton + CallbackHandler, tool whitelist
-│   ├── prompts.py               # versioned prompts (v2 active, v1 archived) + Langfuse fetch
+│   ├── config.py                # Ollama 4B config (num_ctx=8192, num_predict=3072), Langfuse + tool whitelist
+│   ├── prompts.py               # versioned prompts (v2 + prose JD prompt active, v1 archived) + Langfuse fetch
 │   ├── skills.py                # deterministic alias canonicalization + overlap math
-│   ├── app.py                   # Streamlit UI + optional --cli mode
+│   ├── jd_fetcher.py            # SSRF-safe public JD URL extractor (JSON-LD JobPosting + semantic HTML)
+│   ├── app_helpers.py           # JD URL staging, PDF/text extraction, readiness tiers, skill matrix helpers
+│   ├── app.py                   # Polished Streamlit UI (Resume upload & JD link default, ECharts, checklist) + --cli
 │   └── agent/
 │       ├── mcp_server.py        # local FastMCP server (compute_skill_overlap, save_prep_sheet)
-│       ├── mcp_client.py        # MultiServerMCPClient wiring, 4-tool cap
-│       └── graph.py             # Pydantic schemas, 3-node LangGraph, grounding guardrail, run_pipeline
+│       ├── mcp_client.py        # MultiServerMCPClient wiring, 4-tool cap, TaskGroup exception unwrapping
+│       └── graph.py             # Pydantic schemas, 3-node async LangGraph, guardrails, suggestions, run_pipeline
 ├── eval/
 │   ├── build_dataset.py         # regenerates dataset ground truth from data/
 │   ├── dataset.json             # 12 eval cases with exact expected overlap outputs
@@ -139,9 +147,12 @@ gagan-agent-capstone/
 │   └── langfuse_traces/         # exported proof from real Langfuse runs
 ├── tests/
 │   ├── test_overlap.py          # deterministic overlap / alias tests
-│   ├── test_grounding.py        # extraction source-grounding guardrail tests
+│   ├── test_grounding.py        # extraction grounding, prose atomicity & PDF wrap guardrail tests
 │   ├── test_eval_scoring.py     # eval metric tests (catches wrong coverage, missing questions, etc.)
-│   └── test_pipeline_helpers.py # question target plan + deterministic summary tests
+│   ├── test_pipeline_helpers.py # question target plan, framing validation, suggestions & summary tests
+│   ├── test_graph_integration.py# async 3-node LangGraph integration + repair retry tests (mocked MCP/LLM)
+│   ├── test_jd_fetcher.py       # SSRF check, JSON-LD JobPosting, semantic HTML & authwall detection tests
+│   └── test_app_ui.py           # Streamlit AppTest UI (all 3 modes, JD URL mock, errors) + app_helpers tests
 └── outputs/                     # generated prep sheets (gitignored)
 ```
 
@@ -184,9 +195,13 @@ After setup, launch the app from the repo root with **one command**:
 python -m streamlit run src/app.py
 ```
 
-Pick a sample scenario (try `demo_frontend_alias_match` to see aliases `JS`/`TS` canonicalized
-with one real gap `Node.js`), click **Run pipeline**, then inspect the coverage metrics,
-targeted questions, study plan, and downloadable Markdown prep sheet.
+By default the app opens on **Resume upload & JD link**: upload your resume (`.pdf`, `.txt`, `.md`)
+or paste text, paste a public job posting URL and click **Extract JD** (or paste/upload JD text),
+review or tweak the extracted JD in the editable box, and click **Run pipeline**. You can then
+explore the readiness badge, Apache ECharts skill breakdown, missing skills table, `what_to_prepare`
+guidance per question, tailored `resume_suggestions`, an interactive **study checklist**, trace
+timings, and the downloadable Markdown prep sheet. Switch to **Sample scenarios** (try
+`demo_frontend_alias_match`) or **Data files** at any time to run the deterministic curated pairs.
 
 ### Optional CLI run (no Streamlit)
 
@@ -202,6 +217,9 @@ python tests\test_overlap.py
 python tests\test_grounding.py
 python tests\test_eval_scoring.py
 python tests\test_pipeline_helpers.py
+python tests\test_graph_integration.py
+python tests\test_jd_fetcher.py
+python tests\test_app_ui.py
 ```
 
 ---
@@ -222,17 +240,18 @@ appears throughout the trace tree:
 
 | Evidence | Link / file |
 |---|---|
-| **Final eval experiment (Langfuse Dataset, 12 cases)** | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=e75c0858d879cf85` |
+| **Final eval experiment (Langfuse Dataset, 12 cases, `final-v3`)** | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=bcf0f75909f440b7` |
+| **Previous final eval experiment (`final-v2`)** | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=dc3e46ba9082cce1` |
 | **Before-fix baseline experiment (12 cases)** | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6` |
-| **Final trace export (12 traces + tree text + scores)** | [`docs/langfuse_traces/fixed-after-fix/`](docs/langfuse_traces/fixed-after-fix/) |
+| **Final trace export (12 traces + tree text + scores)** | [`docs/langfuse_traces/final-v2/`](docs/langfuse_traces/final-v2/) |
 | **Before-fix trace export (12 traces + tree text + scores)** | [`docs/langfuse_traces/baseline-before-fix/`](docs/langfuse_traces/baseline-before-fix/) |
 | Final eval summary JSON | [`eval/results.json`](eval/results.json) |
 | Langfuse Dataset (12 items) | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/datasets/cmxqd2uw100rgad0mxsubltey` |
 
 Representative direct trace links (viewer needs access to the Langfuse project):
 
-- **After fix — `case_02` (PyTorch fixed, full coverage):** `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6a3891f61a77ee799bcc03474919a970`
-- **After fix — `case_04` (Node.js gap, 3 targeted questions + FastMCP save):** `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/9bc1f11b35d87f7c15f9c2249970eada`
+- **After fix — `case_02` (PyTorch fixed, full coverage):** `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/46cdde0ea0a8480febe1dfba8ee3e8d3`
+- **After fix — `case_04` (Node.js gap, 3 targeted questions + FastMCP save):** `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/17b0db9f25dddc2505f644db2d80cab1`
 - **Before fix — `case_02` (`PyT:orch` slip → 91.67%):** `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/bdcdc142e3688e049026a8a5bfc4b96a`
 
 Each exported `traces/<case_id>_tree.txt` shows the indented observation tree with latency,
@@ -270,12 +289,12 @@ core when all 8 core metrics = 1.0). Results are archived to `eval/runs/<run_nam
 ### Results (12 cases, local `qwen3:4b`)
 
 Baseline = archived `v1` prompts and **no grounding guardrail** (`RESUME_JD_PROMPT_VARIANT=v1`).
-Final = active `v2` prompts + grounding guardrail + explicit question plan.
-Final Langfuse-enabled numbers are in [`eval/results.json`](eval/results.json); the baseline is
+Final = active `v2` + prose-JD prompts + grounding/atomicity guardrails + explicit question plan + `what_to_prepare`/`resume_suggestions`.
+Final Langfuse-enabled numbers (`final-v3`) are in [`eval/results.json`](eval/results.json); the baseline is
 archived in [`eval/runs/baseline-before-fix.json`](eval/runs/baseline-before-fix.json) and
 [`eval/runs/baseline-v1.json`](eval/runs/baseline-v1.json) (offline copy).
 
-| Metric | Baseline `v1` (before fix) | Final `v2` (after fix) |
+| Metric | Baseline `v1` (before fix) | Final `v3` (after fix) |
 |---|---|---|
 | `coverage_exact_match` | 11/12 (91.67%) | **12/12 (100%)** |
 | `matched_skills_exact_match` | 11/12 (91.67%) | **12/12 (100%)** |
@@ -298,7 +317,7 @@ overlap (16.67%–41.67%) and zero overlap (0.00%), including alias JDs (`Postgr
 
 ```powershell
 # Final run (Langfuse Dataset experiment when keys are configured; else local)
-python eval\run_eval.py --run-name fixed-after-fix --output eval\results.json
+python eval\run_eval.py --run-name final-v3 --output eval\results.json
 
 # Baseline reproduction (before-fix prompts + no guardrail)
 $env:RESUME_JD_PROMPT_VARIANT="v1"
@@ -338,9 +357,15 @@ overlap percentages and gap-targeted questions.
 
 - `data/` contains **curated, de-identified synthetic** `.txt` resumes and JDs; no real people,
   emails, phone numbers, or employers. Format/role categories are modelled on the public Kaggle
-  Resume Dataset categories; see [`data/README.md`](data/README.md). Not scanned PDFs.
+  Resume Dataset categories; see [`data/README.md`](data/README.md). The Streamlit UI also accepts
+  pasted text, `.txt`/`.md`/text-based `.pdf` uploads, and public JD URLs (parsed via `src/jd_fetcher.py`
+  and staged under `data/custom/`); scanned image-only PDFs without OCR are rejected with a clear
+  message, and JS-rendered, login-walled, private-network, or CAPTCHA-gated job portals prompt the
+  user to paste the JD text instead of bypassing access controls.
 - Explicit `SKILLS` / `Required Skills` / `Preferred Skills` sections keep deterministic
-  evaluation fair for a 4B local model; arbitrary free-form resumes may need broader parsing.
+  evaluation reproducible for a 4B local model; unstructured prose JDs (such as scraped job links)
+  use the dedicated `jd-extract-skills-prose` prompt with atomicity validation and editable preview
+  before execution.
 - The overlap score is exact for skills the extractor returns; real-world resumes with implicit
   skills or synonyms outside `src/skills.py`'s alias map will not be canonicalized.
 - Generated interview questions are practice prompts, not verified facts about a candidate.

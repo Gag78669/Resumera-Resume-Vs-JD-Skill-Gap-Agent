@@ -1,0 +1,2565 @@
+{
+  "run_name": "final-v2",
+  "experiment_id": "dc3e46ba9082cce1",
+  "experiments": [
+    {
+      "id": "dc3e46ba9082cce1",
+      "name": "final-v2",
+      "description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "start_time": "2026-12-16T17:22:59.520000Z",
+      "end_time": "2026-12-16T17:28:02.126000Z",
+      "item_count": 12,
+      "dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f1711a8be32e2cea",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:04.022000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "700b7e21a0dd1bf4",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:04.020000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "773a24ac3358b847",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.949000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c255cb34860c8d19",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "core_all_pass_rate",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.946000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "6c3ca82801c619f7",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.928000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "0ce70f267d58662c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.924000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "34fb513823858519",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.704000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "aec76b04fedd056a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.684000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "1b4d9209c87c9b5f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.679000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f3c17d3be19981f1",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.657000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "5f80e60b962c0183",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "mean_coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.127000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.645000Z",
+          "subject": {
+            "kind": "experiment",
+            "id": "dc3e46ba9082cce1"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cf60ae6727dbd3c1",
+      "trace_id": "753f00b4fb0f269b5ed263de7152e263",
+      "start_time": "2026-12-16T17:27:31.328000Z",
+      "end_time": "2026-12-16T17:28:02.106000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_12",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"low_match\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_12",
+        "pair_id": "java_resume_vs_ml_jd"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "8b278b738f3efcf2",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.820000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f4f3c4ed598decff",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.761000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "be6525f05e66ba55",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.759000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7fa47b6edcc525b5",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.729000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "78a58d51c9f21f45",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.708000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "523bfa7112a9c143",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.700000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ae8180ed0553081f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.699000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "22902ac5e37ed53b",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.686000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "9c8fe75c9cc23ee4",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.670000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "94cdcf582af5b7cc",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:28:02.126000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:28:04Z",
+          "updated_at": "2026-12-16T17:28:03.644000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "cf60ae6727dbd3c1",
+            "trace_id": "753f00b4fb0f269b5ed263de7152e263"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "bf56e5ef35876ce3",
+      "trace_id": "45b710ed2d3d43812094be67209526a2",
+      "start_time": "2026-12-16T17:26:55.360000Z",
+      "end_time": "2026-12-16T17:27:31.303000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_11",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"low_match\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_11",
+        "pair_id": "devops_resume_vs_java_jd"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "03bec08ff7dbdf0b",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:34.126000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "27d7fcd53e3138fd",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:34.093000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f6c3dc46696ca54d",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.963000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "653628406c4b9a4c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.958000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "399df98f6430656f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.957000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "0a62c155514cdb79",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.953000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7b5120c059d9e979",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.915000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "24a7b88ae6ff214c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.911000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c1e21f00f254df16",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.905000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "372576f191b4c758",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:27:31.327000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:27:34Z",
+          "updated_at": "2026-12-16T17:27:33.901000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "bf56e5ef35876ce3",
+            "trace_id": "45b710ed2d3d43812094be67209526a2"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "3adb443f9b7c3e27",
+      "trace_id": "74f1d31492a0efb4433cdfaf00f444b2",
+      "start_time": "2026-12-16T17:26:27.848000Z",
+      "end_time": "2026-12-16T17:26:55.338000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_10",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"zero_overlap\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_10",
+        "pair_id": "frontend_resume_vs_data_analyst_jd_zero"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "694953adb38213bc",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.165000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "51915e3816fbe822",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.162000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "b86b3383fcb0e5c1",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.156000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "be669da656f9f47e",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.156000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c2e399aa36d61a25",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.152000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "a4d370ed2336cd64",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.151000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "de69f901f87e6e71",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.151000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "73c25d2ee5015e7a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.146000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f899669c917b9ea1",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.140000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7323519865fa51bc",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:55.359000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:58Z",
+          "updated_at": "2026-12-16T17:26:58.139000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3adb443f9b7c3e27",
+            "trace_id": "74f1d31492a0efb4433cdfaf00f444b2"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "a98917735212a857",
+      "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e",
+      "start_time": "2026-12-16T17:25:59.214000Z",
+      "end_time": "2026-12-16T17:26:27.826000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_09",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"low_match\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_09",
+        "pair_id": "backend_resume_vs_data_analyst_jd"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "53feeebb2b878d99",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.492000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "76bd0b7e89046b49",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.468000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "b5113262ac15fb10",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.464000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "44f2658fdd0018bd",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.464000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "a85a1bba2742dd3a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.463000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "135980cf27e03afe",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.462000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "a9bbff526d846694",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.461000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ceadc04e4a64f419",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.456000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "b1d1a3095af5f414",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.452000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "e7b5fb168729bc5f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:26:27.847000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:31Z",
+          "updated_at": "2026-12-16T17:26:30.440000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a98917735212a857",
+            "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "5ed8faabd5965caf",
+      "trace_id": "5c510a940b97fa57edd753fdb86c93e9",
+      "start_time": "2026-12-16T17:25:33.253000Z",
+      "end_time": "2026-12-16T17:25:59.188000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_08",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"partial_match\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_08",
+        "pair_id": "ml_resume_vs_backend_jd"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "34011d95215c9104",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.753000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c7385bd6982fe20d",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.734000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "e567ae6bc3e010eb",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.723000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "1aedb416048db19e",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.716000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "b0bfc82ca0664773",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.711000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c9ba582a12d4ca01",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.709000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "5891f12ecb0888ba",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.704000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ed77d0a13b1e27da",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.704000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "caca9189df7bd9c2",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.702000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "574b506f6375d084",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:59.213000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:26:02Z",
+          "updated_at": "2026-12-16T17:26:01.700000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "5ed8faabd5965caf",
+            "trace_id": "5c510a940b97fa57edd753fdb86c93e9"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "524a5a2a726220af",
+      "trace_id": "4437514a94cea08f4d8d9449d60323a3",
+      "start_time": "2026-12-16T17:25:02.184000Z",
+      "end_time": "2026-12-16T17:25:33.231000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_07",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"cross_role\",\"low_match\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_07",
+        "pair_id": "data_analyst_resume_vs_ml_jd"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2ef7c49f5b857702",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.855000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2b295f1d8f9269dd",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.841000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "080c8bd84c501837",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.839000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c60a5d62a2a9c17c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.796000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "e8ef87852a5855f1",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.793000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2a0316fb5817a340",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.790000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "fc84f3963b19b880",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.788000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7ff2fa4b29929c98",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.781000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "43cc4a961c857ae0",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.779000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "46fc18f3e78d49fa",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:33.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:36Z",
+          "updated_at": "2026-12-16T17:25:35.778000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "524a5a2a726220af",
+            "trace_id": "4437514a94cea08f4d8d9449d60323a3"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "0d656642114465ea",
+      "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf",
+      "start_time": "2026-12-16T17:24:43.455000Z",
+      "end_time": "2026-12-16T17:25:02.162000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_06",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"partial_match\",\"missing_kafka\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_06",
+        "pair_id": "java_developer_partial_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "91a00336cb7545b7",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.846000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "1063ea6f46e7c173",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.821000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "888d9362e43e689e",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.751000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "fd9a3b5430d5d70a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.722000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "151894fc626de6e3",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.703000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "35eb7d821d550aa9",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.683000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "852a468184a5eaf6",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.673000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "6d1ea0107b2c1369",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.672000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7a5e70c9ebd9ec7a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.672000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "4feda71578881d12",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:25:02.183000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:25:05Z",
+          "updated_at": "2026-12-16T17:25:04.656000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "0d656642114465ea",
+            "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "04dd4b011e962ebc",
+      "trace_id": "317c2d79a0a1cddff76d1b515681c463",
+      "start_time": "2026-12-16T17:24:21.820000Z",
+      "end_time": "2026-12-16T17:24:43.436000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_05",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"strong_match\",\"alias_k8s\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_05",
+        "pair_id": "devops_k8s_alias_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "dadce20c52df003f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.067000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "bc0d39d3e1255ea7",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.067000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "a81be08dcebfd360",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.066000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "d87de63acdf6d776",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.035000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "70bc55f903b4b89a",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.455000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.029000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2ed843be59ab3965",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.455000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.027000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "6798c14515636220",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.024000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "25b15f078f7dbf43",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.455000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.020000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "0149806c60620991",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.454000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.018000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "491485c96d9fd010",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:43.455000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:46Z",
+          "updated_at": "2026-12-16T17:24:46.018000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "04dd4b011e962ebc",
+            "trace_id": "317c2d79a0a1cddff76d1b515681c463"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "d4dc2e1540acc0f9",
+      "trace_id": "17b0db9f25dddc2505f644db2d80cab1",
+      "start_time": "2026-12-16T17:24:03.941000Z",
+      "end_time": "2026-12-16T17:24:21.800000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_04",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"partial_match\",\"alias_js_ts\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_04",
+        "pair_id": "frontend_js_ts_alias_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "cb9d3921a74ee509",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.664000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f7915cca286a5831",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.612000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "46a65c2ed1b12053",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.568000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "f98fcb3642a0da35",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.446000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "9c101e96fdbf7996",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.444000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "9ad0e19e71a9f287",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.394000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ae334dad70371e01",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.381000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "43549cba25884228",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.366000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "b3a363dd55862bd2",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.354000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "8e103ccbe4aab577",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:21.819000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:25Z",
+          "updated_at": "2026-12-16T17:24:24.347000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "d4dc2e1540acc0f9",
+            "trace_id": "17b0db9f25dddc2505f644db2d80cab1"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "3693c3dffb126ab5",
+      "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce",
+      "start_time": "2026-12-16T17:23:45.907000Z",
+      "end_time": "2026-12-16T17:24:03.922000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_03",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"strong_match\",\"alias_postgres\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_03",
+        "pair_id": "backend_postgres_alias_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c16a6ef48e36eaf8",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.535000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "6e788be25132cc1f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.478000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "d63269af645cbe0c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.478000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "01b48072ae0eb849",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.477000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "3c34b021dc5dc77f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.433000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "8da0b84af65a4097",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.422000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "550c7a3842ccdb00",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.420000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "27038117bb428a5f",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.417000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "4096b032fd58c00b",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.409000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "19d0591badd1daac",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:24:03.940000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:24:07Z",
+          "updated_at": "2026-12-16T17:24:06.402000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "3693c3dffb126ab5",
+            "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "a85a0ffe12ed7531",
+      "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3",
+      "start_time": "2026-12-16T17:23:25.252000Z",
+      "end_time": "2026-12-16T17:23:45.887000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_02",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"strong_match\",\"ml_engineer\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_02",
+        "pair_id": "ml_engineer_strong_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "02345ec4358ac5d8",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.410000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ba015045c5830bf4",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.404000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c6d2bdfa8e11846c",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.397000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "c3e16c5971770c52",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.382000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2f9b803af5ca2fcc",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.375000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "3e498e938e616946",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.362000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "d3c52b4d1615e944",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.353000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "dfdeeae954781dbd",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.352000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "9c145b4686ac2516",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.350000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "6d467234c0a7a266",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:45.906000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:49Z",
+          "updated_at": "2026-12-16T17:23:48.347000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "a85a0ffe12ed7531",
+            "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    },
+    {
+      "id": "f6e82fe37b05d146",
+      "trace_id": "dc9ef80c4d6106665338f5ac397b7c15",
+      "start_time": "2026-12-16T17:22:59.521000Z",
+      "end_time": "2026-12-16T17:23:25.234000Z",
+      "level": "DEFAULT",
+      "environment": "sdk-experiment",
+      "experiment_id": "dc3e46ba9082cce1",
+      "experiment_name": "final-v2",
+      "experiment_item_id": "resume-jd-skill-gap-eval--case_01",
+      "experiment_dataset_id": "cmxqd2uw100rgad0mxsubltey",
+      "experiment_item_metadata": {
+        "tags": "[\"strong_match\",\"data_analyst\"]",
+        "suite": "resume-jd-skill-gap",
+        "case_id": "case_01",
+        "pair_id": "data_analyst_strong_match"
+      },
+      "experiment_metadata": {
+        "model": "qwen3:4b",
+        "run_name": "final-v2",
+        "suite": "resume-jd-skill-gap"
+      },
+      "experiment_description": "Deterministic exact-match evaluation of the 3-node resume/JD skill-gap pipeline (coverage, matched/missing/extra skills, counts, Pydantic schema, gap-targeted questions, saved prep sheet).",
+      "scores": [
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "16dceb4c91a55a7b",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "gap_targeted_questions",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.289000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "38af639ce20c6fdc",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "missing_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.196000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "302be7676ae1a31b",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "full_overlap_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.108000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "95fb197bd60855c3",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extra_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.099000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "4dfff6cde99e2e10",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "prep_sheet_saved",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.081000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "0aa59ba1d2dec86d",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "skill_counts_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.079000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "7b80366498506111",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "coverage_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.251000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.077000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "2f46a4c305152ce6",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "schema_valid",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.076000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "dfdeb5c750ad84f3",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "extraction_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.075000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        },
+        {
+          "data_type": "NUMERIC",
+          "value": 1.0,
+          "id": "ae75ceb0d9cca6d8",
+          "project_id": "cmxqcoiqx00imad0jet3mo1pr",
+          "name": "matched_skills_exact_match",
+          "source": "API",
+          "timestamp": "2026-12-16T17:23:25.252000Z",
+          "environment": "default",
+          "created_at": "2026-12-16T17:23:28Z",
+          "updated_at": "2026-12-16T17:23:28.074000Z",
+          "subject": {
+            "kind": "observation",
+            "id": "f6e82fe37b05d146",
+            "trace_id": "dc9ef80c4d6106665338f5ac397b7c15"
+          }
+        }
+      ],
+      "experiment_item_version": null
+    }
+  ],
+  "items_count": 12
+}

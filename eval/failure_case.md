@@ -7,13 +7,13 @@ Model: Ollama `qwen3:4b` (`num_ctx=8192`, `temperature=0`, `seed=42`)
 
 | | Baseline (before) | Final (after) |
 |---|---|---|
-| Prompt variant / guardrail | archived `v1`, no grounding guardrail | active `v2` + `validate_grounded_skills` + one repair retry |
+| Prompt variant / guardrail | archived `v1`, no grounding guardrail | active `v2` + `validate_extracted_skills` (grounding + completeness) + `validate_prep_sheet` + one repair retry |
 | `case_02` coverage | **91.67%** (11/12; expected **100%**) | **100.0%** (12/12) |
 | `case_02` extracted JD skill | `"PyT:orch"` → canonical `"pyt orch"` | `"PyTorch"` → canonical `"pytorch"` |
 | Coverage exact-match cases | 11/12 (91.67%) | **12/12 (100%)** |
 | Core all-pass cases | 9/12 (75.00%) | **12/12 (100%)** |
-| Langfuse experiment | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6` | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=e75c0858d879cf85` |
-| Exported proof | [`docs/langfuse_traces/baseline-before-fix/`](../docs/langfuse_traces/baseline-before-fix/) | [`docs/langfuse_traces/fixed-after-fix/`](../docs/langfuse_traces/fixed-after-fix/) |
+| Langfuse experiment | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6` | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=dc3e46ba9082cce1` |
+| Exported proof | [`docs/langfuse_traces/baseline-before-fix/`](../docs/langfuse_traces/baseline-before-fix/) | [`docs/langfuse_traces/final-v2/`](../docs/langfuse_traces/final-v2/) |
 
 ---
 
@@ -88,23 +88,26 @@ The full 12-case baseline run is archived in `eval/runs/baseline-before-fix.json
 
 All changes are generic (no case IDs, expected values, or answers are hard-coded):
 
-1. **Source-grounding guardrail (`src/agent/graph.py::validate_grounded_skills`)**  
+1. **Source-grounding and completeness guardrail (`src/agent/graph.py::validate_extracted_skills`)**  
    After structured output, every extracted skill must appear **literally** (case/whitespace
-   normalized) in the source resume or JD text. Empty results, duplicates, and invented
-   punctuation/spellings (e.g. `"PyT:orch"`, truncated `"scikit-"`) are rejected. On rejection,
-   `_structured_llm_call` makes **exactly one repair attempt** with the validation error in the
-   prompt; if it still fails, the pipeline raises instead of silently corrupting scores. Tests:
-   `tests/test_grounding.py` (5 tests).
+   normalized) in the source resume or JD text (`validate_grounded_skills`), and explicit
+   `SKILLS` / `Required Skills` / `Preferred Skills` section items are checked against the
+   extraction (`find_missing_section_skills`) so neither typos (`"PyT:orch"`, `"scikit-"`) nor
+   silent omissions pass through. On rejection, `_structured_llm_call` makes **exactly one
+   repair attempt** with the validation error in the prompt. Tests: `tests/test_grounding.py`
+   (7 tests).
 2. **Concise `v2` extraction prompts (`src/prompts.py`)**  
    The resume prompt copies skills from the `SKILLS` section in order; the JD prompt copies
    `Required Skills` followed by `Preferred Skills` exactly as written, preserving spelling and
-   punctuation. Prompts are mirrored in Langfuse Prompt Management (production label) with
+   punctuation. Prompts are mirrored in Langfuse Prompt Management (`production` label) with
    local fallback.
-3. **Explicit deterministic question target plan (`src/agent/graph.py::_question_targets`)**  
+3. **Explicit `(MISSING)` vs `(MATCHED)` question target plan & framing guardrail (`_format_question_targets`, `validate_prep_sheet`)**  
    For gap cases: all missing skills first, then up to 2 matched skills as validation
-   questions. For zero-gap cases: 4 matched skills. The compiled `v2` prompt lists the exact
-   number and order of target skills, and each generated question's `skill` must match its
-   target. Tests: `tests/test_pipeline_helpers.py`.
+   questions. For zero-gap cases: 4 matched skills. Numbered targets are explicitly tagged
+   `(MISSING ...)` or `(MATCHED ...)` so the 4B model does not ask past-experience questions
+   for skills the candidate lacks (verified on `case_10` zero-overlap). `validate_prep_sheet`
+   verifies target coverage and rejects past-experience phrasing on missing skills with one
+   repair retry. Tests: `tests/test_pipeline_helpers.py` (9 tests).
 4. **Deterministic summary (`_build_summary`)**  
    The factual two-sentence coverage/gap summary is derived from `OverlapResult` so coverage
    numbers and missing-skill names cannot be garbled by the 4B model.
@@ -114,9 +117,10 @@ plans, and computes state.
 
 ## 5. After-fix evidence
 
-Fixed run: `run_name=fixed-after-fix` (active `v2` prompts fetched from Langfuse Prompt
-Management + grounding guardrail + explicit question plan). Results: `eval/results.json`
-(exported trace proof under `docs/langfuse_traces/fixed-after-fix/`).
+Fixed run: `run_name=final-v2` (active `v2` prompts fetched from Langfuse Prompt
+Management + grounding/completeness guardrail + explicit `(MISSING)`/`(MATCHED)` question plan
++ `validate_prep_sheet`). Results: `eval/results.json` (exported trace proof under
+`docs/langfuse_traces/final-v2/`).
 
 | Metric | Baseline `v1` | Final `v2` |
 |---|---|---|
@@ -138,8 +142,8 @@ Management + grounding guardrail + explicit question plan). Results: `eval/resul
 - **`case_04` after:** 3 questions (`node.js` gap + `css` and `git` validation) instead of only 1 gap question.
 - Langfuse Dataset experiment links (same dataset `resume-jd-skill-gap-eval`, 12 items, deterministic evaluators):
   - Before: `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6`
-  - After: `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=e75c0858d879cf85`
-- Example fixed trace: `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6a3891f61a77ee799bcc03474919a970` (exported tree: `docs/langfuse_traces/fixed-after-fix/traces/case_02_tree.txt`).
+  - After: `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=dc3e46ba9082cce1`
+- Example fixed trace: `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/46cdde0ea0a8480febe1dfba8ee3e8d3` (exported tree: `docs/langfuse_traces/final-v2/traces/case_02_tree.txt`).
 
 ## 6. Why this is a genuine fix, not metric gaming
 
@@ -156,14 +160,12 @@ Management + grounding guardrail + explicit question plan). Results: `eval/resul
 
 ## 7. Residual limitations / next steps
 
-- The grounding guardrail verifies that returned skills are real substrings of the document,
-  but it does not by itself prove that **every** listed skill was returned. Exact-match
-  extraction metrics catch omissions on this dataset; a future improvement is a deterministic
-  structural check that compares extracted items against the explicit skills sections before
-  accepting the 4B response.
+- Completeness verification targets explicit `SKILLS` / `Required Skills` / `Preferred Skills`
+  sections; completely free-form prose resumes fall back to literal source grounding only.
 - When a repair retry is consumed, latency increases (one extra 4B generation call). The final
-  run still averaged well within laptop-local runtime; per-trace latencies are recorded in the
-  Langfuse exports.
+  run averaged ~25.6s per case (`306.8s` total across 12 cases); per-trace latencies are recorded
+  in the Langfuse exports.
 - Interview question quality is evaluated structurally (target coverage, non-empty fields,
-  saved sheet), not with an LLM judge, per the capstone constraints. Human review of the demo
-  scenarios confirms the questions and study plan are relevant and specific.
+  saved sheet) plus the runtime missing-skill framing check, not with an LLM judge, per the
+  capstone constraints. Human review of the demo scenarios confirms the questions and study
+  plan are relevant and specific.

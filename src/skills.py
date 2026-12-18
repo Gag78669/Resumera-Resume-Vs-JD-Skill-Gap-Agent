@@ -26,16 +26,45 @@ _ALIAS_GROUPS: dict[str, list[str]] = {
     "machine learning": ["machine learning", "ml"],
     "deep learning": ["deep learning", "dl"],
     "aws": ["aws", "amazon web services"],
+    "gcp": ["gcp", "google cloud", "google cloud platform"],
+    "azure": ["azure", "microsoft azure"],
     "ci/cd": ["ci/cd", "cicd", "ci cd"],
     "tailwind css": ["tailwind css", "tailwind", "tailwindcss"],
     "html": ["html", "html5"],
     "css": ["css", "css3"],
+    "react": ["react", "react.js", "reactjs"],
+    "vue.js": ["vue.js", "vuejs", "vue"],
     "node.js": ["node.js", "nodejs", "node js", "node"],
     "next.js": ["next.js", "nextjs", "next js"],
+    "express.js": ["express.js", "expressjs", "express"],
     "spring boot": ["spring boot", "springboot"],
     "microservices": ["microservices", "microservice"],
     "a/b testing": ["a/b testing", "ab testing", "a b testing"],
     "data cleaning": ["data cleaning", "data cleansing"],
+    "go": ["go", "golang"],
+    "c#": ["c#", "csharp", "c sharp"],
+    "c++": ["c++", "cpp"],
+    ".net": [".net", "dotnet", "asp.net", "aspnet"],
+    "sql": ["sql", "structured query language"],
+    "nosql": ["nosql", "no sql"],
+    "nlp": ["nlp", "natural language processing"],
+    "llm": ["llm", "llms", "large language model", "large language models"],
+    "slm": ["slm", "slms", "small language model", "small language models"],
+    "rag": ["rag", "retrieval-augmented generation", "retrieval augmented generation"],
+    "transformers": ["transformers", "transformer"],
+    "diffusion models": [
+        "diffusion models",
+        "diffusion model",
+        "diffusion",
+        "stable diffusion",
+        "stable diffusion xl",
+        "stable diffusion xl (sdxl)",
+        "sdxl",
+    ],
+    "fine-tuning": ["fine-tuning", "fine tuning", "lora", "lora fine-tuning"],
+    "prompt engineering": ["prompt engineering", "prompting"],
+    "vector databases": ["vector databases", "vector database", "vector search"],
+    "github actions": ["github actions", "gh actions"],
 }
 
 
@@ -43,6 +72,8 @@ def normalize_text(value: str) -> str:
     """Lowercase and normalize punctuation/spacing before alias lookup."""
     text = value.strip().lower()
     text = text.replace("&", " and ")
+    # Preserve ".net" as "dotnet" before dots are converted to spaces.
+    text = re.sub(r"(?<!\w)\.net\b", "dotnet", text)
     # Unify common separators so "scikit-learn", "scikit_learn", "Node.js" match.
     text = re.sub(r"[-_.]", " ", text)
     text = re.sub(r"[^a-z0-9/+# ]+", " ", text)
@@ -80,6 +111,33 @@ def normalize_skills(skills: Iterable[str]) -> list[str]:
     cleaned = {canonicalize_skill(skill) for skill in skills}
     cleaned.discard("")
     return sorted(cleaned)
+
+
+def explain_canonicalization(skills: Iterable[str]) -> list[dict[str, Any]]:
+    """Return raw -> canonical skill mappings, flagging alias normalizations."""
+    if isinstance(skills, str):
+        skills = [part for part in skills.split(",")]
+    entries: list[dict[str, Any]] = []
+    seen_pairs: set[tuple[str, str]] = set()
+    for raw in skills:
+        if not isinstance(raw, str):
+            continue
+        raw_clean = raw.strip()
+        canonical = canonicalize_skill(raw_clean)
+        if not canonical:
+            continue
+        pair = (raw_clean, canonical)
+        if pair in seen_pairs:
+            continue
+        seen_pairs.add(pair)
+        entries.append(
+            {
+                "raw": raw_clean,
+                "canonical": canonical,
+                "aliased": raw_clean.lower() != canonical,
+            }
+        )
+    return entries
 
 
 def compute_overlap(resume_skills: Iterable[str], jd_skills: Iterable[str]) -> dict[str, Any]:

@@ -29,6 +29,7 @@ PROMPT_LABEL = os.getenv("LANGFUSE_PROMPT_LABEL", "production")
 
 RESUME_EXTRACT_PROMPT_NAME = "resume-extract-skills"
 JD_EXTRACT_PROMPT_NAME = "jd-extract-skills"
+JD_PROSE_EXTRACT_PROMPT_NAME = "jd-extract-skills-prose"
 QUESTION_GEN_PROMPT_NAME = "generate-interview-questions"
 
 # Templates use {{variable}} placeholders so the exact same text can be stored
@@ -48,23 +49,40 @@ Output each skill exactly as written, in order, without the leading "- ". Do not
 JOB DESCRIPTION:
 {{jd_text}}"""
 
+JD_PROSE_EXTRACT_PROMPT = """Read the JOB DESCRIPTION below and extract ONLY the specific technical skills, programming languages, frameworks, libraries, tools, and engineering/ML domains required for the role.
+
+Rules:
+- Focus on the role requirements, qualifications, and technical responsibilities; ignore company marketing text, awards, locations, compensation, benefits, and privacy notices.
+- Extract 3 to 20 concise technical skill names (1-3 words each), using the exact spelling from the document.
+- Never copy full sentences, never abbreviate words that are spelled out in full, never pluralize singular terms, and never output ordinary English filler words or company/city names.
+- Do not invent any skill that is not explicitly written in the JOB DESCRIPTION.
+
+JOB DESCRIPTION:
+{{jd_text}}"""
+
 QUESTION_GEN_PROMPT = """You are an interview preparation coach.
 Create a focused, practical interview prep sheet for the target role below.
 
 Target role: {{target_role}}
 Matched skills: {{matched_skills}}
 Missing skills: {{missing_skills}}
+Extra resume skills: {{extra_skills}}
 Skill coverage: {{coverage_percent}}% ({{matched_count}} of {{jd_count}} JD skills matched)
 
-Write exactly {{question_count}} interview questions, one for each target skill in this list, in this order: {{question_targets}}
+Write exactly {{question_count}} interview questions, one per numbered target below in the same order:
+{{question_targets}}
+
 Standard:
-- The "skill" field of each question must equal the target skill it covers (lowercase as listed).
-- For a missing skill, ask how the candidate would apply or learn it on the job.
-- For a matched skill, ask for a concrete example that validates real experience.
+- Set each question's "skill" field to the exact lowercase skill name from its numbered line (omit any "(MISSING...)" or "(MATCHED...)" tag).
+- Write natural, properly capitalized sentences (starting with a capital letter) for "question", "why_it_matters", "follow_up", "what_to_prepare", "study_plan", and "resume_suggestions".
+- For every MISSING skill, ask a scenario or learning-plan question about how the candidate would learn or apply it on the job; NEVER assume past experience (do NOT say "describe a time", "when you used", "you built", or "you wrote").
+- For every MATCHED skill, ask for a concrete past project or example that validates real hands-on experience.
+- Set "what_to_prepare" to one concise, properly capitalized sentence telling the candidate what core concepts or mini-exercise to review before the interview.
 - Make each question practical and specific to the target role; keep "question", "why_it_matters", and "follow_up" to one concise sentence each.
-- Output every question in the target list in order; do not skip any.
+- Output every question in the numbered list in order; do not skip any.
 - Copy target_role, matched_skills, missing_skills, and coverage_percent exactly as given above.
-- Provide a study_plan with 3 concise, actionable items focused on the missing skills (or deepening matched skills if none are missing).
+- Provide a study_plan with 3-4 concise, actionable steps prioritizing the missing skills (or deepening matched skills if none are missing).
+- Provide "resume_suggestions" with 3 concise, properly capitalized tips on how to highlight relevant matched/extra skills and bridge missing gaps via small hands-on projects—never imply the candidate already has experience with missing skills.
 - Do not invent skills, experience, or personal details about the candidate."""
 
 # ---------------------------------------------------------------------------

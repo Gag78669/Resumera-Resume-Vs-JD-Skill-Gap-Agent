@@ -1,31 +1,31 @@
 {
-  "run_name": "fixed-after-fix",
-  "timestamp_utc": "2026-12-16T17:00:46.119792+00:00",
+  "run_name": "final-v3",
+  "timestamp_utc": "2026-12-18T08:06:53.199821+00:00",
   "model": "qwen3:4b",
   "dataset_path": "eval/dataset.json",
   "dataset_name": "resume-jd-skill-gap-eval",
   "langfuse_enabled": true,
   "langfuse": {
     "experiment_name": "resume-jd-skill-gap-eval",
-    "experiment_run_name": "fixed-after-fix",
-    "experiment_id": "e75c0858d879cf85",
-    "experiment_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=e75c0858d879cf85",
+    "experiment_run_name": "final-v3",
+    "experiment_id": "bcf0f75909f440b7",
+    "experiment_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=bcf0f75909f440b7",
     "trace_ids": {
-      "case_01": "fd95a4f4eb51fbb9c55c85b9157bad24",
-      "case_02": "6a3891f61a77ee799bcc03474919a970",
-      "case_03": "76998df24e933ab953b4760d5c8259ff",
-      "case_04": "9bc1f11b35d87f7c15f9c2249970eada",
-      "case_05": "72f0b7c5ac466babe4e174d6ea8f4490",
-      "case_06": "a7ac51258e4789b2bd17a38e327d6525",
-      "case_07": "893b6277f6d919e1e4116b1c06f36a75",
-      "case_08": "229a25c180ddd83932b7b58d3d8a39e5",
-      "case_09": "7b16dcb4b31267d322fe4702b6f01e10",
-      "case_10": "b9630dfe3cedc026fab7891b26afeba2",
-      "case_11": "ef35209a3ebc80df0e7d467a33f81b8a",
-      "case_12": "3cdd341fb7794a2da9b2470a1525856c"
+      "case_01": "6b9d04f84751dcfdb09e43fc6a9aa25c",
+      "case_02": "3f02ac3cfc09e207cf7d4d78e514e6a9",
+      "case_03": "9b2c34d9cc11ac00396a9584a67cca55",
+      "case_04": "0b7c059bc300f52e4fe0796961876468",
+      "case_05": "ed4168eb32d6ca6b218304c7a42d88ac",
+      "case_06": "3c523be4be28aa9b42bd28a2ef4d197f",
+      "case_07": "86d52330e32a531fc1241decdae6602f",
+      "case_08": "300a91f4b980270d92013e7e71d6db16",
+      "case_09": "ac695f2f4e8357366aec5cb1e8c9a816",
+      "case_10": "842c0fd0f35392a0d9248c3b9f275340",
+      "case_11": "83e279fee71f7678f750cb7bdec60d2d",
+      "case_12": "416a0a16c858cdb17ca8df0427d09e6a"
     }
   },
-  "elapsed_seconds": 357.2,
+  "elapsed_seconds": 367.7,
   "summary": {
     "total_cases": 12,
     "coverage_exact_match_rate": 1.0,
@@ -188,12 +188,12 @@
       ],
       "saved_path": "outputs\\eval_case_01_data_analyst_strong_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "fd95a4f4eb51fbb9c55c85b9157bad24",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/fd95a4f4eb51fbb9c55c85b9157bad24",
+      "trace_id": "6b9d04f84751dcfdb09e43fc6a9aa25c",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6b9d04f84751dcfdb09e43fc6a9aa25c",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -217,7 +217,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "4 questions for zero-gap case.",
-        "prep_sheet_saved": "Verified eval_case_01_data_analyst_strong_match_prep_sheet.md (2834 chars)."
+        "prep_sheet_saved": "Verified eval_case_01_data_analyst_strong_match_prep_sheet.md (3541 chars)."
       }
     },
     {
@@ -301,12 +301,12 @@
       ],
       "saved_path": "outputs\\eval_case_02_ml_engineer_strong_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "6a3891f61a77ee799bcc03474919a970",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/6a3891f61a77ee799bcc03474919a970",
+      "trace_id": "3f02ac3cfc09e207cf7d4d78e514e6a9",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/3f02ac3cfc09e207cf7d4d78e514e6a9",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -330,7 +330,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "4 questions for zero-gap case.",
-        "prep_sheet_saved": "Verified eval_case_02_ml_engineer_strong_match_prep_sheet.md (2498 chars)."
+        "prep_sheet_saved": "Verified eval_case_02_ml_engineer_strong_match_prep_sheet.md (3822 chars)."
       }
     },
     {
@@ -414,12 +414,12 @@
       ],
       "saved_path": "outputs\\eval_case_03_backend_postgres_alias_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "76998df24e933ab953b4760d5c8259ff",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/76998df24e933ab953b4760d5c8259ff",
+      "trace_id": "9b2c34d9cc11ac00396a9584a67cca55",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/9b2c34d9cc11ac00396a9584a67cca55",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -443,7 +443,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "3 questions; all 1 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_03_backend_postgres_alias_match_prep_sheet.md (2142 chars)."
+        "prep_sheet_saved": "Verified eval_case_03_backend_postgres_alias_match_prep_sheet.md (2695 chars)."
       }
     },
     {
@@ -528,12 +528,12 @@
       ],
       "saved_path": "outputs\\eval_case_04_frontend_js_ts_alias_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "9bc1f11b35d87f7c15f9c2249970eada",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/9bc1f11b35d87f7c15f9c2249970eada",
+      "trace_id": "0b7c059bc300f52e4fe0796961876468",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/0b7c059bc300f52e4fe0796961876468",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -557,7 +557,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "3 questions; all 1 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_04_frontend_js_ts_alias_match_prep_sheet.md (2182 chars)."
+        "prep_sheet_saved": "Verified eval_case_04_frontend_js_ts_alias_match_prep_sheet.md (2867 chars)."
       }
     },
     {
@@ -641,12 +641,12 @@
       ],
       "saved_path": "outputs\\eval_case_05_devops_k8s_alias_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "72f0b7c5ac466babe4e174d6ea8f4490",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/72f0b7c5ac466babe4e174d6ea8f4490",
+      "trace_id": "ed4168eb32d6ca6b218304c7a42d88ac",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/ed4168eb32d6ca6b218304c7a42d88ac",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -670,7 +670,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "4 questions for zero-gap case.",
-        "prep_sheet_saved": "Verified eval_case_05_devops_k8s_alias_match_prep_sheet.md (2905 chars)."
+        "prep_sheet_saved": "Verified eval_case_05_devops_k8s_alias_match_prep_sheet.md (4189 chars)."
       }
     },
     {
@@ -754,12 +754,12 @@
       ],
       "saved_path": "outputs\\eval_case_06_java_developer_partial_match_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "a7ac51258e4789b2bd17a38e327d6525",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/a7ac51258e4789b2bd17a38e327d6525",
+      "trace_id": "3c523be4be28aa9b42bd28a2ef4d197f",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/3c523be4be28aa9b42bd28a2ef4d197f",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -783,7 +783,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "3 questions; all 1 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_06_java_developer_partial_match_prep_sheet.md (2055 chars)."
+        "prep_sheet_saved": "Verified eval_case_06_java_developer_partial_match_prep_sheet.md (2986 chars)."
       }
     },
     {
@@ -890,12 +890,12 @@
       ],
       "saved_path": "outputs\\eval_case_07_data_analyst_resume_vs_ml_jd_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "893b6277f6d919e1e4116b1c06f36a75",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/893b6277f6d919e1e4116b1c06f36a75",
+      "trace_id": "86d52330e32a531fc1241decdae6602f",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/86d52330e32a531fc1241decdae6602f",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -919,7 +919,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "11 questions; all 9 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_07_data_analyst_resume_vs_ml_jd_prep_sheet.md (4931 chars)."
+        "prep_sheet_saved": "Verified eval_case_07_data_analyst_resume_vs_ml_jd_prep_sheet.md (6222 chars)."
       }
     },
     {
@@ -1026,12 +1026,12 @@
       ],
       "saved_path": "outputs\\eval_case_08_ml_resume_vs_backend_jd_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "229a25c180ddd83932b7b58d3d8a39e5",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/229a25c180ddd83932b7b58d3d8a39e5",
+      "trace_id": "300a91f4b980270d92013e7e71d6db16",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/300a91f4b980270d92013e7e71d6db16",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -1055,7 +1055,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "9 questions; all 7 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_08_ml_resume_vs_backend_jd_prep_sheet.md (3653 chars)."
+        "prep_sheet_saved": "Verified eval_case_08_ml_resume_vs_backend_jd_prep_sheet.md (5199 chars)."
       }
     },
     {
@@ -1156,12 +1156,12 @@
       ],
       "saved_path": "outputs\\eval_case_09_backend_resume_vs_data_analyst_jd_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "7b16dcb4b31267d322fe4702b6f01e10",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/7b16dcb4b31267d322fe4702b6f01e10",
+      "trace_id": "ac695f2f4e8357366aec5cb1e8c9a816",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/ac695f2f4e8357366aec5cb1e8c9a816",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -1185,7 +1185,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "9 questions; all 7 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_09_backend_resume_vs_data_analyst_jd_prep_sheet.md (3985 chars)."
+        "prep_sheet_saved": "Verified eval_case_09_backend_resume_vs_data_analyst_jd_prep_sheet.md (6116 chars)."
       }
     },
     {
@@ -1288,12 +1288,12 @@
       ],
       "saved_path": "outputs\\eval_case_10_frontend_resume_vs_data_analyst_jd_zero_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "b9630dfe3cedc026fab7891b26afeba2",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/b9630dfe3cedc026fab7891b26afeba2",
+      "trace_id": "842c0fd0f35392a0d9248c3b9f275340",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/842c0fd0f35392a0d9248c3b9f275340",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -1317,7 +1317,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "9 questions; all 9 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_10_frontend_resume_vs_data_analyst_jd_zero_prep_sheet.md (4062 chars)."
+        "prep_sheet_saved": "Verified eval_case_10_frontend_resume_vs_data_analyst_jd_zero_prep_sheet.md (5602 chars)."
       }
     },
     {
@@ -1433,12 +1433,12 @@
       ],
       "saved_path": "outputs\\eval_case_11_devops_resume_vs_java_jd_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "ef35209a3ebc80df0e7d467a33f81b8a",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/ef35209a3ebc80df0e7d467a33f81b8a",
+      "trace_id": "83e279fee71f7678f750cb7bdec60d2d",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/83e279fee71f7678f750cb7bdec60d2d",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -1462,7 +1462,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "12 questions; all 10 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_11_devops_resume_vs_java_jd_prep_sheet.md (4450 chars)."
+        "prep_sheet_saved": "Verified eval_case_11_devops_resume_vs_java_jd_prep_sheet.md (7235 chars)."
       }
     },
     {
@@ -1572,12 +1572,12 @@
       ],
       "saved_path": "outputs\\eval_case_12_java_resume_vs_ml_jd_prep_sheet.md",
       "prompt_versions": {
-        "resume-extract-skills": "langfuse-v1",
-        "jd-extract-skills": "langfuse-v1",
-        "generate-interview-questions": "langfuse-v1"
+        "resume-extract-skills": "langfuse-v6",
+        "jd-extract-skills": "langfuse-v6",
+        "generate-interview-questions": "langfuse-v6"
       },
-      "trace_id": "3cdd341fb7794a2da9b2470a1525856c",
-      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/3cdd341fb7794a2da9b2470a1525856c",
+      "trace_id": "416a0a16c858cdb17ca8df0427d09e6a",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/416a0a16c858cdb17ca8df0427d09e6a",
       "error": null,
       "scores": {
         "coverage_exact_match": 1.0,
@@ -1601,7 +1601,7 @@
         "full_overlap_exact_match": "All expected overlap fields are exactly equal.",
         "schema_valid": "OverlapResult and InterviewPrepSheet validated by Pydantic.",
         "gap_targeted_questions": "11 questions; all 9 missing skill(s) targeted.",
-        "prep_sheet_saved": "Verified eval_case_12_java_resume_vs_ml_jd_prep_sheet.md (5247 chars)."
+        "prep_sheet_saved": "Verified eval_case_12_java_resume_vs_ml_jd_prep_sheet.md (5920 chars)."
       }
     }
   ]

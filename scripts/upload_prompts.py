@@ -22,6 +22,8 @@ from src.config import flush_langfuse, get_langfuse_client, langfuse_enabled  # 
 from src.prompts import (  # noqa: E402
     JD_EXTRACT_PROMPT,
     JD_EXTRACT_PROMPT_NAME,
+    JD_PROSE_EXTRACT_PROMPT,
+    JD_PROSE_EXTRACT_PROMPT_NAME,
     PROMPT_LABEL,
     PROMPT_VERSION,
     QUESTION_GEN_PROMPT,
@@ -46,10 +48,17 @@ PROMPTS: list[dict[str, Any]] = [
         "config": {"temperature": 0, "num_ctx": 8192, "schema": "SkillExtraction"},
     },
     {
+        "name": JD_PROSE_EXTRACT_PROMPT_NAME,
+        "prompt": JD_PROSE_EXTRACT_PROMPT,
+        "tags": ["agent", "resume-jd", "extraction", "jd-prose", f"local-{PROMPT_VERSION}"],
+        "commit_message": "Atomic JD skills extraction for unstructured prose job descriptions",
+        "config": {"temperature": 0, "num_ctx": 8192, "schema": "SkillExtraction"},
+    },
+    {
         "name": QUESTION_GEN_PROMPT_NAME,
         "prompt": QUESTION_GEN_PROMPT,
         "tags": ["agent", "resume-jd", "generation", "questions", f"local-{PROMPT_VERSION}"],
-        "commit_message": "Gap-targeted interview questions and study plan",
+        "commit_message": "Gap-targeted interview questions, preparation guidance, study plan, and resume suggestions",
         "config": {"temperature": 0, "num_ctx": 8192, "schema": "InterviewPrepSheet"},
     },
 ]

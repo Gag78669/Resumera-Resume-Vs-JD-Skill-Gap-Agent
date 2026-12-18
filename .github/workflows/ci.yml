@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run deterministic unit, graph, and UI tests
+        run: |
+          python tests/test_overlap.py
+          python tests/test_grounding.py
+          python tests/test_eval_scoring.py
+          python tests/test_pipeline_helpers.py
+          python tests/test_graph_integration.py
+          python tests/test_jd_fetcher.py
+          python tests/test_app_ui.py

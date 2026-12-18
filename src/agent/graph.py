@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 import uuid
 from pathlib import Path
 from typing import Any, Callable, Optional, TypedDict
@@ -27,6 +28,8 @@ from src.config import DATA_DIR, OLLAMA_MODEL, flush_langfuse, get_chat_model, g
 from src.prompts import (
     JD_EXTRACT_PROMPT,
     JD_EXTRACT_PROMPT_NAME,
+    JD_PROSE_EXTRACT_PROMPT,
+    JD_PROSE_EXTRACT_PROMPT_NAME,
     QUESTION_GEN_PROMPT,
     QUESTION_GEN_PROMPT_NAME,
     RESUME_EXTRACT_PROMPT,
@@ -34,6 +37,7 @@ from src.prompts import (
     active_prompt_variant,
     render_prompt,
 )
+from src.skills import canonicalize_skill
 from src.agent.mcp_client import open_pipeline_tools
 
 logger = logging.getLogger(__name__)
@@ -74,6 +78,10 @@ class InterviewQuestion(BaseModel):
     question: str = Field(min_length=1, description="Practical interview question (one sentence).")
     why_it_matters: str = Field(min_length=1, description="Why this matters for the role (one sentence).")
     follow_up: str = Field(min_length=1, description="A concise follow-up question.")
+    what_to_prepare: str = Field(
+        default="",
+        description="One concise sentence on core concepts or hands-on practice to prepare.",
+    )
 
 
 class InterviewPrepSheet(BaseModel):
@@ -86,6 +94,10 @@ class InterviewPrepSheet(BaseModel):
     coverage_percent: float = 0.0
     questions: list[InterviewQuestion] = Field(min_length=1)
     study_plan: list[str] = Field(min_length=1)
+    resume_suggestions: list[str] = Field(
+        default_factory=list,
+        description="Tailored suggestions to bridge gaps and align resume wording without inventing experience.",
+    )
 
 
 class PipelineState(TypedDict, total=False):
@@ -104,6 +116,7 @@ class PipelineState(TypedDict, total=False):
     prep_sheet_path: str
     saved_info: dict[str, Any]
     prompt_versions: dict[str, str]
+    node_timings: dict[str, float]
 
 
 # ---------------------------------------------------------------------------
@@ -114,6 +127,10 @@ def _update_span_metadata(**metadata: Any) -> None:
     if not langfuse_enabled():
         return
     try:
+        from opentelemetry import trace as otel_trace
+
+        if not otel_trace.get_current_span().get_span_context().is_valid:
+            return
         from src.config import get_langfuse_client
 
         client = get_langfuse_client()
@@ -181,8 +198,260 @@ def _coerce_json_payload(result: Any) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # Deterministic extraction guardrail (source grounding)
 # ---------------------------------------------------------------------------
+_RESUME_SKILL_HEADINGS = {"skills", "technical skills", "core skills"}
+_JD_SKILL_HEADINGS = {
+    "required skills",
+    "preferred skills",
+    "nice to have skills",
+    "technical skills",
+}
+_RESUME_STOP_HEADINGS = {
+    "summary",
+    "professional summary",
+    "career summary",
+    "experience",
+    "work experience",
+    "professional experience",
+    "work history",
+    "employment history",
+    "education",
+    "projects",
+    "selected projects",
+    "key projects",
+    "internships",
+    "certifications",
+    "publications",
+    "awards",
+    "awards & achievements",
+    "achievements",
+    "accomplishments",
+    "volunteer experience",
+    "interests",
+    "references",
+}
+_JD_STOP_HEADINGS = {
+    "job title",
+    "about the role",
+    "responsibilities",
+    "what you will do",
+    "benefits",
+    "about us",
+    "company",
+    "compensation",
+}
+_PAST_EXPERIENCE_RE = re.compile(
+    r"\b("
+    r"describe a time|tell me about a time|give an example of|share (?:a specific )?example of|"
+    r"where you used|when you used|when you had to|did you use|do you use|have you used|"
+    r"you(?:'ve| have) (?:used|built|written|worked|implemented|created)|"
+    r"you built|you wrote|you implemented|you created|your past|in a previous role"
+    r")\b",
+    re.IGNORECASE,
+)
+_INVISIBLE_CHARS_RE = re.compile(r"[\u00ad\u200b\ufeff]")
+_UNICODE_HYPHENS_RE = re.compile(r"[\u2010\u2011\u2012]")
+_HYPHEN_WRAP_RE = re.compile(r"(?<=\w)-[ \t]*\r?\n[ \t]*(?=\w)")
+_BULLET_RE = re.compile(r"^\s*[-*•▪◦‣●·]\s*")
+_URL_PREFIX_RE = re.compile(r"^[a-z][a-z0-9+.-]*://", re.IGNORECASE)
+
+
+def _normalize_line_wraps(value: str) -> str:
+    """Clean invisible PDF artifacts, normalize Unicode hyphens/quotes, and join hyphenated line wraps."""
+    cleaned = _INVISIBLE_CHARS_RE.sub("", value)
+    cleaned = _UNICODE_HYPHENS_RE.sub("-", cleaned)
+    cleaned = cleaned.replace("\u2018", "'").replace("\u2019", "'")
+    cleaned = cleaned.replace("\u201c", '"').replace("\u201d", '"')
+    return _HYPHEN_WRAP_RE.sub("-", cleaned)
+
+
 def _collapse_whitespace(value: str) -> str:
-    return re.sub(r"\s+", " ", value.strip().lower())
+    return re.sub(r"\s+", " ", _normalize_line_wraps(value).strip().lower())
+
+
+def _is_section_heading(line: str) -> str:
+    return re.sub(r"[:\s]+$", "", line.strip()).lower()
+
+
+def _split_category_prefix(cleaned: str) -> Optional[tuple[str, str]]:
+    """Split 'Category: items' headers without breaking URLs or 'foo:bar' tokens."""
+    if _URL_PREFIX_RE.match(cleaned) or cleaned.lower().startswith(("http:", "https:", "mailto:")):
+        return None
+    match = re.search(r":(?:\s+|$)", cleaned)
+    if not match:
+        return None
+    prefix = cleaned[: match.start()].strip()
+    rest = cleaned[match.end() :].strip()
+    if not prefix or len(prefix.split()) > 6 or re.search(r"[.?!]\s", prefix) or prefix.endswith("."):
+        return None
+    return prefix, rest
+
+
+def _split_top_level_delimiters(text: str) -> list[str]:
+    """Split on commas, semicolons, or pipes outside parentheses/brackets."""
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    for ch in text:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        elif ch in ",;|" and depth == 0:
+            part = "".join(buf).strip()
+            if part:
+                parts.append(part)
+            buf = []
+            continue
+        buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def _parse_skill_line(line: str) -> list[str]:
+    cleaned = _BULLET_RE.sub("", line.strip())
+    if not cleaned:
+        return []
+    # Handle "Languages: Python, SQL" or "Generative AI & LLMs: RAG, ..." without stripping URLs.
+    split = _split_category_prefix(cleaned)
+    if split is not None:
+        _, rest = split
+        if not rest:
+            return []
+        cleaned = rest
+    parts = _split_top_level_delimiters(cleaned)
+    # Ignore long prose lines so free-form summaries inside a section don't trigger false omissions.
+    items: list[str] = []
+    for part in parts:
+        if len(part.split()) > 5 or part.endswith("."):
+            return []
+        items.append(part)
+    return items
+
+
+def _extract_explicit_section_skills_with_wraps(
+    source_text: str, doc_kind: str
+) -> tuple[list[str], set[tuple[str, str]]]:
+    """Extract literal items from explicit skill sections and record unmerged line-wrap pairs."""
+    start_headings = _RESUME_SKILL_HEADINGS if doc_kind == "resume" else _JD_SKILL_HEADINGS
+    stop_headings = _RESUME_STOP_HEADINGS if doc_kind == "resume" else _JD_STOP_HEADINGS
+
+    in_section = False
+    collected: list[str] = []
+    seen: set[str] = set()
+    wrap_pairs: set[tuple[str, str]] = set()
+    pending_line: Optional[str] = None
+    pending_is_category = False
+    pending_has_prev_line = False
+    prev_line_last_key: Optional[str] = None
+
+    def flush_pending() -> None:
+        nonlocal pending_line, pending_is_category, pending_has_prev_line, prev_line_last_key
+        if pending_line is None:
+            return
+        parsed = _parse_skill_line(pending_line)
+        first_key: Optional[str] = None
+        last_key: Optional[str] = None
+        for item in parsed:
+            key = _collapse_whitespace(item)
+            if not key:
+                continue
+            if first_key is None:
+                first_key = key
+            last_key = key
+            if key not in seen:
+                seen.add(key)
+                collected.append(item)
+        if pending_has_prev_line and prev_line_last_key and first_key:
+            wrap_pairs.add((prev_line_last_key, first_key))
+        prev_line_last_key = last_key
+        pending_line = None
+        pending_is_category = False
+        pending_has_prev_line = False
+
+    normalized_source = _normalize_line_wraps(source_text)
+    for raw_line in normalized_source.splitlines():
+        stripped = raw_line.strip()
+        heading_key = _is_section_heading(stripped)
+        if heading_key in start_headings:
+            flush_pending()
+            prev_line_last_key = None
+            in_section = True
+            continue
+        if not in_section:
+            continue
+        if not stripped:
+            flush_pending()
+            prev_line_last_key = None
+            if doc_kind == "jd" and collected:
+                in_section = False
+            continue
+        starts_with_bullet = bool(_BULLET_RE.match(stripped))
+        if heading_key in stop_headings or (
+            stripped.isupper() and len(stripped) >= 5 and "," not in stripped and not starts_with_bullet
+        ):
+            flush_pending()
+            prev_line_last_key = None
+            in_section = False
+            continue
+        if doc_kind == "jd" and ":" in stripped and not starts_with_bullet:
+            flush_pending()
+            prev_line_last_key = None
+            in_section = False
+            continue
+
+        unbulleted = _BULLET_RE.sub("", stripped)
+        has_category = _split_category_prefix(unbulleted) is not None
+        if (
+            pending_line is not None
+            and not starts_with_bullet
+            and not has_category
+            and (
+                pending_is_category
+                or pending_line.endswith(":")
+                or (not pending_line.endswith((",", ";", "|")) and stripped[0].islower())
+            )
+        ):
+            pending_line = f"{pending_line} {stripped}"
+            continue
+
+        had_prev = pending_line is not None and not starts_with_bullet and not has_category
+        flush_pending()
+        pending_line = stripped
+        pending_is_category = has_category
+        pending_has_prev_line = had_prev
+
+    flush_pending()
+    return collected, wrap_pairs
+
+
+def _extract_explicit_section_skills(source_text: str, doc_kind: str) -> list[str]:
+    """Extract literal items from explicit SKILLS / Required/Preferred Skills sections."""
+    collected, _ = _extract_explicit_section_skills_with_wraps(source_text, doc_kind)
+    return collected
+
+
+def find_missing_section_skills(skills: list[str], source_text: str, doc_kind: str) -> list[str]:
+    """Return skills explicitly listed in standard sections that the extractor omitted."""
+    expected_items, wrap_pairs = _extract_explicit_section_skills_with_wraps(source_text, doc_kind)
+    if not expected_items:
+        return []
+    extracted_keys = {_collapse_whitespace(s) for s in skills if isinstance(s, str) and s.strip()}
+    expected_keys = [_collapse_whitespace(item) for item in expected_items]
+
+    covered_indices: set[int] = set()
+    for idx in range(len(expected_items) - 1):
+        pair = (expected_keys[idx], expected_keys[idx + 1])
+        if pair in wrap_pairs and f"{pair[0]} {pair[1]}" in extracted_keys:
+            covered_indices.add(idx)
+            covered_indices.add(idx + 1)
+
+    return [
+        item
+        for idx, (item, key) in enumerate(zip(expected_items, expected_keys))
+        if idx not in covered_indices and key not in extracted_keys
+    ]
 
 
 def validate_grounded_skills(extraction: BaseModel, source_text: str, source_label: str) -> Optional[str]:
@@ -205,7 +474,7 @@ def validate_grounded_skills(extraction: BaseModel, source_text: str, source_lab
     if invalid:
         return (
             f"These extracted {source_label} skills do not appear as written in the document: {invalid}. "
-            "Copy every skill character-for-character from the document; do not split words or insert punctuation."
+            "Copy every skill character-for-character from the document (or omit any paraphrase not literally written)."
         )
 
     seen: set[str] = set()
@@ -220,17 +489,155 @@ def validate_grounded_skills(extraction: BaseModel, source_text: str, source_lab
     return None
 
 
+_PROSE_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in",
+    "into", "is", "of", "on", "or", "our", "san", "that", "the", "this",
+    "to", "we", "with", "work", "you", "your",
+}
+
+
+def validate_extracted_skills(
+    extraction: BaseModel,
+    source_text: str,
+    source_label: str,
+    *,
+    doc_kind: Optional[str] = None,
+    check_completeness: bool = True,
+    require_atomic: Optional[bool] = None,
+) -> Optional[str]:
+    """Verify source grounding plus section completeness or prose atomicity."""
+    skills = list(getattr(extraction, "skills", []) or [])
+    has_explicit_section = (
+        doc_kind in ("resume", "jd") and bool(_extract_explicit_section_skills(source_text, doc_kind))
+    )
+    enforce_atomic = (not has_explicit_section) if require_atomic is None else require_atomic
+    if enforce_atomic:
+        if len(skills) > 35:
+            return (
+                f"Too many items ({len(skills)}) extracted from the {source_label}. "
+                "Return only the 3-20 key technical skills, tools, languages, and frameworks."
+            )
+        filler = [s for s in skills if isinstance(s, str) and _collapse_whitespace(s) in _PROSE_STOPWORDS]
+        if filler:
+            return (
+                f"Extracted {source_label} items include non-skill filler words: {filler}. "
+                "Return ONLY real technical skills, languages, frameworks, and tools written in the document."
+            )
+
+    grounding_error = validate_grounded_skills(extraction, source_text, source_label)
+    if grounding_error:
+        return grounding_error
+    if check_completeness and has_explicit_section and doc_kind in ("resume", "jd"):
+        omitted = find_missing_section_skills(skills, source_text, doc_kind)
+        if omitted:
+            return (
+                f"Some listed {source_label} skills were omitted: {omitted}. "
+                "Include every skill from the document's skills section(s), copied character-for-character."
+            )
+    if enforce_atomic:
+        non_atomic = [
+            skill
+            for skill in skills
+            if isinstance(skill, str)
+            and (len(skill.split()) > 5 or skill.strip().endswith((".", "!", "?")))
+        ]
+        if non_atomic:
+            return (
+                f"Extracted {source_label} items look like full sentences or requirement clauses: {non_atomic}. "
+                "Return ONLY concise 1-4 word technical skill/tool names copied character-for-character from the document."
+            )
+    return None
+
+
+def _filter_grounded_atomic_skills(skills: list[str], source_text: str) -> list[str]:
+    """Keep only deduplicated, atomic skills that literally appear in source_text."""
+    normalized_doc = _collapse_whitespace(source_text)
+    kept: list[str] = []
+    seen: set[str] = set()
+    for skill in skills:
+        if not isinstance(skill, str):
+            continue
+        key = _collapse_whitespace(skill)
+        if (
+            not key
+            or key in seen
+            or key in _PROSE_STOPWORDS
+            or len(skill.split()) > 5
+            or skill.strip().endswith((".", "!", "?"))
+            or key not in normalized_doc
+        ):
+            continue
+        seen.add(key)
+        kept.append(skill.strip())
+    return kept
+
+
+def validate_prep_sheet(
+    sheet: BaseModel,
+    question_targets: list[str],
+    *,
+    missing_skills: list[str],
+) -> Optional[str]:
+    """Verify generated questions cover every target skill with appropriate framing."""
+    questions = list(getattr(sheet, "questions", []) or [])
+    if not question_targets:
+        return None
+    if len(questions) != len(question_targets):
+        return (
+            f"Expected exactly {len(question_targets)} questions (one for each target {question_targets}), "
+            f"but got {len(questions)}."
+        )
+
+    expected_set = [canonicalize_skill(t) or t.strip().lower() for t in question_targets]
+    actual_skills = [canonicalize_skill(str(getattr(q, "skill", ""))) for q in questions]
+    missing_targets = [target for target in expected_set if target not in actual_skills]
+    if missing_targets:
+        return (
+            f"Questions missed required target skill(s): {missing_targets}. "
+            f"Return one question per target in order: {expected_set}."
+        )
+
+    missing_set = {canonicalize_skill(s) or s.strip().lower() for s in missing_skills}
+    bad_framing: list[str] = []
+    for q in questions:
+        skill_key = canonicalize_skill(str(getattr(q, "skill", "")))
+        if skill_key not in missing_set:
+            continue
+        combined = f"{getattr(q, 'question', '')} {getattr(q, 'follow_up', '')}"
+        if _PAST_EXPERIENCE_RE.search(combined):
+            bad_framing.append(skill_key)
+    if bad_framing:
+        return (
+            f"Missing skill(s) {bad_framing} are NOT on the candidate's resume, so do not ask about past experience "
+            "(avoid 'describe a time', 'when you used', 'you built', 'you wrote'). "
+            "Reframe those questions to ask how the candidate would learn or apply the skill on the job."
+        )
+    return None
+
+
+_PROSE_ROLE_RE = re.compile(
+    r"\b(?i:as an?|seeking an?|hiring an?)\s+([A-Z][A-Za-z0-9 &/+-]{2,50}?)(?=\s+(?i:at|for|to|with|who|in)\b|[,.])"
+)
+
+
 def _derive_target_role(jd_text: str, jd_file: str) -> str:
     for line in jd_text.splitlines():
         stripped = line.strip()
-        if stripped.lower().startswith("job title:"):
-            role = stripped.split(":", 1)[1].strip()
-            if role:
-                return role
+        lower = stripped.lower()
+        for prefix in ("job title:", "role:", "position:", "title:"):
+            if lower.startswith(prefix):
+                role = stripped.split(":", 1)[1].strip()
+                if role:
+                    return role
+    prose_match = _PROSE_ROLE_RE.search(jd_text)
+    if prose_match:
+        role = re.sub(r"\s+", " ", prose_match.group(1)).strip()
+        if role:
+            return role
     return Path(jd_file).stem.replace("_", " ").title()
 
 
-def _structured_llm_call(
+async def _structured_llm_call(
     llm: Any,
     schema: type[BaseModel],
     prompt: str,
@@ -238,12 +645,13 @@ def _structured_llm_call(
     *,
     label: str,
     validate: Optional[Callable[[BaseModel], Optional[str]]] = None,
+    prose_fallback_source: Optional[str] = None,
 ) -> BaseModel:
     """Invoke the 4B model with structured output, validation, and one retry.
 
-    ``validate`` is a deterministic post-check (e.g., source grounding). If it
-    returns an error message, the model gets exactly one repair attempt with
-    that error included in the prompt.
+    ``validate`` is a deterministic post-check (e.g., source grounding or
+    question-plan validation). If it returns an error message, the model gets
+    exactly one repair attempt with that error included in the prompt.
     """
     structured = llm.with_structured_output(schema)
     last_error: Optional[Exception] = None
@@ -256,7 +664,7 @@ def _structured_llm_call(
     for attempt in (1, 2):
         try:
             content = prompt + feedback
-            result = structured.invoke(content, config=config)
+            result = await structured.ainvoke(content, config=config)
             if isinstance(result, schema):
                 parsed = result
             elif isinstance(result, dict):
@@ -267,12 +675,25 @@ def _structured_llm_call(
             if validate is not None:
                 validation_error = validate(parsed)
                 if validation_error:
+                    if attempt == 2 and prose_fallback_source and issubclass(schema, SkillExtraction):
+                        grounded = _filter_grounded_atomic_skills(
+                            list(getattr(parsed, "skills", []) or []),
+                            prose_fallback_source,
+                        )
+                        if len(grounded) >= 3:
+                            logger.warning(
+                                "%s retained %d grounded prose skills after retry: %s",
+                                label,
+                                len(grounded),
+                                grounded,
+                            )
+                            return schema.model_validate({"skills": grounded})
                     last_error = ValueError(validation_error)
                     logger.warning("%s validation failed on attempt %d: %s", label, attempt, validation_error)
                     feedback = (
                         "\n\nYour previous answer had a problem: "
                         + validation_error
-                        + " Return ONLY valid structured output and copy each skill character-for-character."
+                        + " Return ONLY valid structured output fixing this issue."
                     )
                     continue
             return parsed
@@ -298,6 +719,29 @@ def _build_summary(overlap: OverlapResult) -> str:
     )
 
 
+def _fallback_resume_suggestions(overlap: OverlapResult, target_role: str) -> list[str]:
+    """Deterministic fallback suggestions if the 4B model leaves resume_suggestions empty."""
+    suggestions: list[str] = []
+    if overlap.missing_skills:
+        top_gaps = ", ".join(overlap.missing_skills[:3])
+        suggestions.append(
+            f"Build one small end-to-end project or reproducible demo covering priority gaps ({top_gaps}) for {target_role}."
+        )
+    if overlap.matched_skills:
+        top_matched = ", ".join(overlap.matched_skills[:3])
+        suggestions.append(
+            f"Move concrete project metrics and bullet points demonstrating {top_matched} near the top of your resume."
+        )
+    if overlap.extra_resume_skills:
+        top_extra = ", ".join(overlap.extra_resume_skills[:3])
+        suggestions.append(
+            f"Connect adjacent strengths on your resume ({top_extra}) to how you ramp up quickly on the job requirements."
+        )
+    return suggestions or [
+        f"Tailor your summary and top project bullets to highlight measurable outcomes relevant to {target_role}."
+    ]
+
+
 def _question_targets(overlap: OverlapResult) -> list[str]:
     """Build an explicit, deterministic list of skills to cover in questions.
 
@@ -315,12 +759,29 @@ def _question_targets(overlap: OverlapResult) -> list[str]:
     return list(overlap.matched_skills[:4])
 
 
+def _format_question_targets(targets: list[str], missing_skills: list[str]) -> str:
+    """Format numbered question targets with explicit MISSING vs MATCHED role tags."""
+    missing_set = {canonicalize_skill(s) or s.strip().lower() for s in missing_skills}
+    lines: list[str] = []
+    for index, skill in enumerate(targets, start=1):
+        canonical = canonicalize_skill(skill) or skill.strip().lower()
+        if canonical in missing_set:
+            lines.append(
+                f"{index}. {canonical} (MISSING — candidate lacks this skill; ask how they would learn or apply it)"
+            )
+        else:
+            lines.append(
+                f"{index}. {canonical} (MATCHED — candidate listed this skill; ask for a concrete example)"
+            )
+    return "\n".join(lines) or "(none)"
+
+
 # ---------------------------------------------------------------------------
 # Graph construction
 # ---------------------------------------------------------------------------
-def build_graph(tools: dict[str, Any]) -> Any:
+def build_graph(tools: dict[str, Any], *, llm: Optional[Any] = None) -> Any:
     """Build and compile the deterministic 3-node sequential LangGraph."""
-    llm = get_chat_model()
+    chat_llm = llm if llm is not None else get_chat_model()
 
     list_directory = tools["list_directory"]
     read_text_file = tools["read_text_file"]
@@ -329,6 +790,7 @@ def build_graph(tools: dict[str, Any]) -> Any:
 
     async def extract_skills(state: PipelineState, config: RunnableConfig) -> dict[str, Any]:
         """Node 1: read files via Filesystem MCP and extract resume/JD skills."""
+        started = time.perf_counter()
         resume_path = _resolve_data_file(state["resume_file"])
         jd_path = _resolve_data_file(state["jd_file"])
 
@@ -348,52 +810,67 @@ def build_graph(tools: dict[str, Any]) -> Any:
         if resume_text.lstrip().lower().startswith("error:") or jd_text.lstrip().lower().startswith("error:"):
             raise RuntimeError("Filesystem MCP returned an error while reading input files.")
 
+        use_guardrail = active_prompt_variant() != "v1"
+        has_explicit_jd_section = bool(_extract_explicit_section_skills(jd_text, "jd"))
+        jd_prompt_name = (
+            JD_EXTRACT_PROMPT_NAME
+            if (has_explicit_jd_section or not use_guardrail)
+            else JD_PROSE_EXTRACT_PROMPT_NAME
+        )
+        jd_local_template = (
+            JD_EXTRACT_PROMPT
+            if jd_prompt_name == JD_EXTRACT_PROMPT_NAME
+            else JD_PROSE_EXTRACT_PROMPT
+        )
+
         resume_prompt, resume_prompt_version = render_prompt(
             RESUME_EXTRACT_PROMPT_NAME,
             RESUME_EXTRACT_PROMPT,
             resume_text=resume_text,
         )
         jd_prompt, jd_prompt_version = render_prompt(
-            JD_EXTRACT_PROMPT_NAME,
-            JD_EXTRACT_PROMPT,
+            jd_prompt_name,
+            jd_local_template,
             jd_text=jd_text,
         )
 
         # Legacy v1 is the archived "before fix" pipeline: it has no source
         # grounding guardrail, so eval/failure_case.md can be reproduced on
         # demand with RESUME_JD_PROMPT_VARIANT=v1.
-        use_guardrail = active_prompt_variant() != "v1"
-        resume_extraction = _structured_llm_call(
-            llm,
+        resume_extraction = await _structured_llm_call(
+            chat_llm,
             SkillExtraction,
             resume_prompt,
             config,
             label="resume skill extraction",
             validate=(
-                (lambda parsed: validate_grounded_skills(parsed, resume_text, "resume"))
+                (lambda parsed: validate_extracted_skills(parsed, resume_text, "resume", doc_kind="resume"))
                 if use_guardrail
                 else None
             ),
         )
-        jd_extraction = _structured_llm_call(
-            llm,
+        jd_extraction = await _structured_llm_call(
+            chat_llm,
             SkillExtraction,
             jd_prompt,
             config,
             label="JD skill extraction",
             validate=(
-                (lambda parsed: validate_grounded_skills(parsed, jd_text, "job description"))
+                (lambda parsed: validate_extracted_skills(parsed, jd_text, "job description", doc_kind="jd"))
                 if use_guardrail
                 else None
             ),
+            prose_fallback_source=None if (has_explicit_jd_section or not use_guardrail) else jd_text,
         )
 
         target_role = state.get("target_role") or _derive_target_role(jd_text, state["jd_file"])
         prompt_versions = {
             **state.get("prompt_versions", {}),
             RESUME_EXTRACT_PROMPT_NAME: resume_prompt_version,
-            JD_EXTRACT_PROMPT_NAME: jd_prompt_version,
+            jd_prompt_name: jd_prompt_version,
         }
+        elapsed = round(time.perf_counter() - started, 3)
+        node_timings = {**state.get("node_timings", {}), "extract_skills": elapsed}
         _update_span_metadata(
             resume_skill_count=len(resume_extraction.skills),
             jd_skill_count=len(jd_extraction.skills),
@@ -407,10 +884,12 @@ def build_graph(tools: dict[str, Any]) -> Any:
             "resume_skills": resume_extraction.skills,
             "jd_skills": jd_extraction.skills,
             "prompt_versions": prompt_versions,
+            "node_timings": node_timings,
         }
 
     async def score_gap(state: PipelineState, config: RunnableConfig) -> dict[str, Any]:
         """Node 2: deterministic skill overlap via custom FastMCP tool (no LLM)."""
+        started = time.perf_counter()
         raw_result = await compute_skill_overlap.ainvoke(
             {
                 "resume_skills": state.get("resume_skills", []),
@@ -420,37 +899,74 @@ def build_graph(tools: dict[str, Any]) -> Any:
         )
         payload = _coerce_json_payload(raw_result)
         overlap = OverlapResult.model_validate(payload)
+        elapsed = round(time.perf_counter() - started, 3)
+        node_timings = {**state.get("node_timings", {}), "score_gap": elapsed}
         _update_span_metadata(
             coverage_percent=overlap.coverage_percent,
             matched_count=overlap.matched_count,
             missing_count=overlap.missing_count,
             jd_skill_count=overlap.jd_skill_count,
         )
-        return {"overlap": overlap.model_dump()}
+        return {"overlap": overlap.model_dump(), "node_timings": node_timings}
 
     async def generate_questions(state: PipelineState, config: RunnableConfig) -> dict[str, Any]:
         """Node 3: generate targeted interview questions and save prep sheet."""
+        started = time.perf_counter()
         overlap = OverlapResult.model_validate(state["overlap"])
         target_role = state.get("target_role") or Path(state["jd_file"]).stem.replace("_", " ").title()
 
+        use_guardrail = active_prompt_variant() != "v1"
         question_targets = _question_targets(overlap)
+        formatted_targets = (
+            _format_question_targets(question_targets, overlap.missing_skills)
+            if use_guardrail
+            else (", ".join(question_targets) or "(none)")
+        )
         prompt, question_prompt_version = render_prompt(
             QUESTION_GEN_PROMPT_NAME,
             QUESTION_GEN_PROMPT,
             target_role=target_role,
             matched_skills=", ".join(overlap.matched_skills) or "(none)",
             missing_skills=", ".join(overlap.missing_skills) or "(none)",
+            extra_skills=", ".join(overlap.extra_resume_skills) or "(none)",
             coverage_percent=overlap.coverage_percent,
             matched_count=overlap.matched_count,
             jd_count=overlap.jd_skill_count,
             question_count=len(question_targets),
-            question_targets=", ".join(question_targets) or "(none)",
+            question_targets=formatted_targets,
         )
 
-        sheet = _structured_llm_call(
-            llm, InterviewPrepSheet, prompt, config, label="interview question generation"
+        sheet = await _structured_llm_call(
+            chat_llm,
+            InterviewPrepSheet,
+            prompt,
+            config,
+            label="interview question generation",
+            validate=(
+                (lambda parsed: validate_prep_sheet(parsed, question_targets, missing_skills=overlap.missing_skills))
+                if use_guardrail
+                else None
+            ),
         )
         assert isinstance(sheet, InterviewPrepSheet)
+
+        def _cap_sentence(text: str) -> str:
+            cleaned = text.strip()
+            if cleaned and cleaned[0].islower():
+                return cleaned[0].upper() + cleaned[1:]
+            return cleaned
+
+        normalized_questions = [
+            q.model_copy(
+                update={
+                    "skill": canonicalize_skill(q.skill) or q.skill.strip().lower(),
+                    "what_to_prepare": _cap_sentence(q.what_to_prepare),
+                }
+            )
+            for q in sheet.questions
+        ]
+        cleaned_suggestions = [_cap_sentence(item) for item in sheet.resume_suggestions if item and item.strip()]
+        cleaned_plan = [_cap_sentence(item) for item in sheet.study_plan if item and item.strip()]
 
         # Keep deterministic fields identical to the tool's overlap result.
         sheet = sheet.model_copy(
@@ -460,6 +976,9 @@ def build_graph(tools: dict[str, Any]) -> Any:
                 "matched_skills": overlap.matched_skills,
                 "missing_skills": overlap.missing_skills,
                 "coverage_percent": overlap.coverage_percent,
+                "questions": normalized_questions,
+                "study_plan": cleaned_plan or sheet.study_plan,
+                "resume_suggestions": cleaned_suggestions or _fallback_resume_suggestions(overlap, target_role),
             }
         )
 
@@ -480,6 +999,8 @@ def build_graph(tools: dict[str, Any]) -> Any:
             **state.get("prompt_versions", {}),
             QUESTION_GEN_PROMPT_NAME: question_prompt_version,
         }
+        elapsed = round(time.perf_counter() - started, 3)
+        node_timings = {**state.get("node_timings", {}), "generate_questions": elapsed}
         _update_span_metadata(
             question_count=len(sheet.questions),
             study_plan_count=len(sheet.study_plan),
@@ -492,6 +1013,7 @@ def build_graph(tools: dict[str, Any]) -> Any:
             "prep_sheet_path": str(saved_info.get("path", "")),
             "saved_info": saved_info,
             "prompt_versions": prompt_versions,
+            "node_timings": node_timings,
         }
 
     workflow = StateGraph(PipelineState)
@@ -521,18 +1043,17 @@ def _render_prep_sheet_markdown(
 
     question_blocks: list[str] = []
     for index, question in enumerate(sheet.questions, start=1):
-        question_blocks.append(
-            "\n".join(
-                [
-                    f"### {index}. {question.skill}",
-                    f"**Question:** {question.question}",
-                    "",
-                    f"**Why it matters:** {question.why_it_matters}",
-                    "",
-                    f"**Follow-up:** {question.follow_up}",
-                ]
-            )
-        )
+        parts = [
+            f"### {index}. {question.skill}",
+            f"**Question:** {question.question}",
+            "",
+            f"**Why it matters:** {question.why_it_matters}",
+            "",
+            f"**Follow-up:** {question.follow_up}",
+        ]
+        if getattr(question, "what_to_prepare", "").strip():
+            parts.extend(["", f"**What to prepare:** {question.what_to_prepare.strip()}"])
+        question_blocks.append("\n".join(parts))
 
     lines = [
         f"# Interview Prep Sheet — {sheet.target_role}",
@@ -562,6 +1083,14 @@ def _render_prep_sheet_markdown(
         "\n".join(f"{i}. {item}" for i, item in enumerate(sheet.study_plan, start=1)),
         "",
     ]
+    if sheet.resume_suggestions:
+        lines.extend(
+            [
+                "## Resume & Gap-Bridging Suggestions",
+                "\n".join(f"- {item}" for item in sheet.resume_suggestions),
+                "",
+            ]
+        )
     return "\n".join(lines)
 
 
@@ -628,6 +1157,7 @@ async def run_pipeline(
         "jd_file": jd_file,
         "target_role": target_role or "",
         "prompt_versions": {},
+        "node_timings": {},
     }
 
     async with open_pipeline_tools() as (_client, tools):

@@ -14,7 +14,7 @@ readability. Langfuse Dataset: `resume-jd-skill-gap-eval`
 | Run directory | Purpose | Langfuse experiment | Export summary |
 |---|---|---|---|
 | [`baseline-before-fix/`](baseline-before-fix/) | Archived `v1` prompts + no grounding guardrail (before fix) | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=ab008446dfe41bc6` | [eval_summary.json](baseline-before-fix/eval_summary.json) |
-| [`fixed-after-fix/`](fixed-after-fix/) | Active `v2` prompts + grounding guardrail + explicit question plan (after fix) | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=e75c0858d879cf85` | [eval_summary.json](fixed-after-fix/eval_summary.json) |
+| [`final-v2/`](final-v2/) | Active `v2` prompts + grounding/completeness + question framing guardrails (after fix) | `https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=dc3e46ba9082cce1` | [eval_summary.json](final-v2/eval_summary.json) |
 
 ## Contents of each run directory
 

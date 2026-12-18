@@ -1,0 +1,605 @@
+{
+  "run_name": "final-v2",
+  "timestamp_utc": "2026-12-16T17:28:03.401039+00:00",
+  "model": "qwen3:4b",
+  "dataset_name": "resume-jd-skill-gap-eval",
+  "experiment_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/experiments/results?baseline=dc3e46ba9082cce1",
+  "experiment_id": "dc3e46ba9082cce1",
+  "summary": {
+    "total_cases": 12,
+    "coverage_exact_match_rate": 1.0,
+    "core_all_pass_count": 12,
+    "core_all_pass_rate": 1.0,
+    "core_pass_cases": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_12"
+    ],
+    "coverage_pass_cases": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_12"
+    ],
+    "failed_coverage_cases": [],
+    "metric_summary": {
+      "coverage_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "matched_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "missing_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "extra_skills_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "skill_counts_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "extraction_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "full_overlap_exact_match": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "schema_valid": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "gap_targeted_questions": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "prep_sheet_saved": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "pair_id": "data_analyst_strong_match",
+      "target_role": "Data Analyst",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas"
+      ],
+      "trace_id": "dc9ef80c4d6106665338f5ac397b7c15",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/dc9ef80c4d6106665338f5ac397b7c15",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_02",
+      "pair_id": "ml_engineer_strong_match",
+      "target_role": "Machine Learning Engineer",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "git"
+      ],
+      "trace_id": "46cdde0ea0a8480febe1dfba8ee3e8d3",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/46cdde0ea0a8480febe1dfba8ee3e8d3",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_03",
+      "pair_id": "backend_postgres_alias_match",
+      "target_role": "Backend Developer",
+      "expected_coverage_percent": 91.67,
+      "actual_coverage_percent": 91.67,
+      "expected_missing_skills": [
+        "kubernetes"
+      ],
+      "actual_missing_skills": [
+        "kubernetes"
+      ],
+      "question_skills": [
+        "kubernetes",
+        "celery",
+        "django"
+      ],
+      "trace_id": "a3952767cc9b32188f11a4ec23ccd7ce",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/a3952767cc9b32188f11a4ec23ccd7ce",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_04",
+      "pair_id": "frontend_js_ts_alias_match",
+      "target_role": "Frontend Engineer",
+      "expected_coverage_percent": 90.91,
+      "actual_coverage_percent": 90.91,
+      "expected_missing_skills": [
+        "node.js"
+      ],
+      "actual_missing_skills": [
+        "node.js"
+      ],
+      "question_skills": [
+        "node.js",
+        "css",
+        "git"
+      ],
+      "trace_id": "17b0db9f25dddc2505f644db2d80cab1",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/17b0db9f25dddc2505f644db2d80cab1",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_05",
+      "pair_id": "devops_k8s_alias_match",
+      "target_role": "DevOps Engineer",
+      "expected_coverage_percent": 100.0,
+      "actual_coverage_percent": 100.0,
+      "expected_missing_skills": [],
+      "actual_missing_skills": [],
+      "question_skills": [
+        "aws",
+        "bash",
+        "ci/cd",
+        "docker"
+      ],
+      "trace_id": "317c2d79a0a1cddff76d1b515681c463",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/317c2d79a0a1cddff76d1b515681c463",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_06",
+      "pair_id": "java_developer_partial_match",
+      "target_role": "Java Developer",
+      "expected_coverage_percent": 91.67,
+      "actual_coverage_percent": 91.67,
+      "expected_missing_skills": [
+        "kafka"
+      ],
+      "actual_missing_skills": [
+        "kafka"
+      ],
+      "question_skills": [
+        "kafka",
+        "docker",
+        "git"
+      ],
+      "trace_id": "d5f7e8ed828e64e8ac0f330ef0483caf",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/d5f7e8ed828e64e8ac0f330ef0483caf",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_07",
+      "pair_id": "data_analyst_resume_vs_ml_jd",
+      "target_role": "Machine Learning Engineer",
+      "expected_coverage_percent": 25.0,
+      "actual_coverage_percent": 25.0,
+      "expected_missing_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "actual_missing_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "docker",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow",
+        "git",
+        "python"
+      ],
+      "trace_id": "4437514a94cea08f4d8d9449d60323a3",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/4437514a94cea08f4d8d9449d60323a3",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_08",
+      "pair_id": "ml_resume_vs_backend_jd",
+      "target_role": "Backend Developer",
+      "expected_coverage_percent": 41.67,
+      "actual_coverage_percent": 41.67,
+      "expected_missing_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "actual_missing_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis"
+      ],
+      "question_skills": [
+        "celery",
+        "django",
+        "fastapi",
+        "linux",
+        "postgresql",
+        "redis",
+        "rest apis",
+        "docker",
+        "git"
+      ],
+      "trace_id": "5c510a940b97fa57edd753fdb86c93e9",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/5c510a940b97fa57edd753fdb86c93e9",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_09",
+      "pair_id": "backend_resume_vs_data_analyst_jd",
+      "target_role": "Data Analyst",
+      "expected_coverage_percent": 22.22,
+      "actual_coverage_percent": 22.22,
+      "expected_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "actual_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau"
+      ],
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "statistics",
+        "tableau",
+        "python",
+        "sql"
+      ],
+      "trace_id": "9b35dfa07aaad225dbd4f0a340d6f97e",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/9b35dfa07aaad225dbd4f0a340d6f97e",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_10",
+      "pair_id": "frontend_resume_vs_data_analyst_jd_zero",
+      "target_role": "Data Analyst",
+      "expected_coverage_percent": 0.0,
+      "actual_coverage_percent": 0.0,
+      "expected_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "actual_missing_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "question_skills": [
+        "a/b testing",
+        "data cleaning",
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql",
+        "statistics",
+        "tableau"
+      ],
+      "trace_id": "74f1d31492a0efb4433cdfaf00f444b2",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/74f1d31492a0efb4433cdfaf00f444b2",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_11",
+      "pair_id": "devops_resume_vs_java_jd",
+      "target_role": "Java Developer",
+      "expected_coverage_percent": 16.67,
+      "actual_coverage_percent": 16.67,
+      "expected_missing_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "actual_missing_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql"
+      ],
+      "question_skills": [
+        "hibernate",
+        "java",
+        "junit",
+        "kafka",
+        "maven",
+        "microservices",
+        "mysql",
+        "rest apis",
+        "spring boot",
+        "sql",
+        "docker",
+        "git"
+      ],
+      "trace_id": "45b710ed2d3d43812094be67209526a2",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/45b710ed2d3d43812094be67209526a2",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    },
+    {
+      "case_id": "case_12",
+      "pair_id": "java_resume_vs_ml_jd",
+      "target_role": "Machine Learning Engineer",
+      "expected_coverage_percent": 25.0,
+      "actual_coverage_percent": 25.0,
+      "expected_missing_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "actual_missing_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow"
+      ],
+      "question_skills": [
+        "aws",
+        "deep learning",
+        "kubernetes",
+        "machine learning",
+        "mlops",
+        "python",
+        "pytorch",
+        "scikit-learn",
+        "tensorflow",
+        "docker",
+        "git"
+      ],
+      "trace_id": "753f00b4fb0f269b5ed263de7152e263",
+      "trace_url": "https://cloud.langfuse.com/project/cmxqcoiqx00imad0jet3mo1pr/traces/753f00b4fb0f269b5ed263de7152e263",
+      "scores": {
+        "coverage_exact_match": 1.0,
+        "matched_skills_exact_match": 1.0,
+        "missing_skills_exact_match": 1.0,
+        "extra_skills_exact_match": 1.0,
+        "skill_counts_exact_match": 1.0,
+        "extraction_exact_match": 1.0,
+        "full_overlap_exact_match": 1.0,
+        "schema_valid": 1.0,
+        "gap_targeted_questions": 1.0,
+        "prep_sheet_saved": 1.0
+      }
+    }
+  ]
+}
