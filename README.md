@@ -1,6 +1,6 @@
 # Resumera — Resume vs. JD Skill Gap & Interview Prep Agent
 
-> **Demo video (5–10 min):** `TODO — paste the Google Drive link here (share: Anyone with the link – Viewer)`  
+> **Demo video (5–10 min):** https://drive.google.com/file/d/181dmkfxRMsGEdE1QAdCMfNR_56v4e9qh/view?usp=sharing  
 > Walkthrough script + recording checklist: [`docs/demo_video_script.md`](docs/demo_video_script.md)
 
 ## Submission declaration
